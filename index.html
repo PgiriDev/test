@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gyroscopic Water Time Card — Satyaki Sir</title>
+  <title>Silky Gyroscopic Water Time Card — Satyaki Sir</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -23,11 +23,11 @@
   </script>
   <style>
     body {
-      background: radial-gradient(circle at 10% 10%, #e4f9f0 0%, #eefaf5 50%, #e7f8f1 100%);
+      background: radial-gradient(circle at 12% 8%, #e4f9f0 0%, #eefaf5 52%, #e6f7f0 100%);
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Custom sleek range slider styling */
+    /* Soft sleek range slider styling */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -46,7 +46,7 @@
       border-radius: 50%;
       background: #059669;
       border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.3);
       cursor: pointer;
       transition: transform 0.15s ease;
     }
@@ -61,7 +61,7 @@
       border-radius: 50%;
       background: #059669;
       border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.3);
       cursor: pointer;
     }
   </style>
@@ -71,10 +71,10 @@
   <!-- Mobile App Container -->
   <main class="w-full max-w-[420px] flex flex-col gap-5 pb-8">
 
-    <!-- Top Header -->
+    <!-- Top Minimal Header -->
     <header class="flex items-center justify-between pt-1">
       <div class="flex items-center gap-3">
-        <!-- User Avatar with Online Indicator -->
+        <!-- User Avatar with Online Dot -->
         <div class="relative w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-emerald-500 to-teal-300 shadow-sm shrink-0">
           <div class="w-full h-full rounded-full overflow-hidden bg-emerald-100 flex items-center justify-center">
             <img
@@ -95,15 +95,14 @@
         </div>
       </div>
 
-      <!-- Right Action Buttons (Moon & Bell) -->
+      <!-- Right Action Buttons -->
       <div class="flex items-center gap-2.5">
         <button
-          id="splashHeaderBtn"
+          id="gentleHeaderBtn"
           type="button"
-          title="Trigger subtle wave"
+          title="Gentle ripple"
           class="w-10 h-10 rounded-full bg-white shadow-sm border border-emerald-100/80 flex items-center justify-center text-emerald-800 active:scale-95 transition"
         >
-          <!-- Moon Icon -->
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
@@ -113,7 +112,6 @@
           title="Notifications"
           class="w-10 h-10 rounded-full bg-white shadow-sm border border-emerald-100/80 flex items-center justify-center text-emerald-900 active:scale-95 transition"
         >
-          <!-- Bell Icon -->
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
@@ -122,22 +120,22 @@
       </div>
     </header>
 
-    <!-- HERO TIME CARD (With Gyroscopic Sloshing Water Canvas) -->
+    <!-- HERO TIME CARD (With Ultra-Soft Silky Fluid Canvas) -->
     <section
       id="timeCard"
-      class="relative w-full h-[205px] rounded-[26px] overflow-hidden shadow-[0_14px_30px_-8px_rgba(5,150,105,0.42)] cursor-pointer"
-      style="background: linear-gradient(135deg, #065f46 0%, #0a8a5f 60%, #059669 100%);"
+      class="relative w-full h-[206px] rounded-[26px] overflow-hidden shadow-[0_16px_34px_-10px_rgba(5,91,70,0.42)] cursor-pointer"
+      style="background: linear-gradient(135deg, #055b46 0%, #098a62 55%, #0c9f70 100%);"
     >
-      <!-- Subtle top-right ambient glow -->
-      <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-emerald-300/15 blur-2xl pointer-events-none"></div>
+      <!-- Soft ambient top-right glow -->
+      <div class="absolute -top-14 -right-12 w-48 h-48 rounded-full bg-emerald-200/15 blur-2xl pointer-events-none"></div>
 
-      <!-- Layer 1: High-DPI HTML5 Canvas for 3-Layer Sloshing Water -->
+      <!-- Layer 1: High-DPI HTML5 Canvas for 48-Node Soft Spring Fluid -->
       <canvas
         id="waterCanvas"
         class="absolute inset-0 w-full h-full z-[1] block"
       ></canvas>
 
-      <!-- Layer 2: Foreground Content (Pointer Events None so taps can splash the card) -->
+      <!-- Layer 2: Foreground Content (Pointer Events None so taps create ripples at touch X) -->
       <div class="relative z-[2] h-full p-5 flex flex-col justify-between pointer-events-none">
         <!-- Top-left Glassmorphic Pill Badge -->
         <div class="flex items-center justify-between">
@@ -145,9 +143,8 @@
             <span class="w-2 h-2 rounded-full bg-emerald-300 shadow-[0_0_8px_#6ee7b7] animate-pulse"></span>
             <span class="text-[11px] font-semibold text-white/95 tracking-wide">System Synced</span>
           </div>
-          <!-- Live Water % Mini Indicator -->
-          <span id="cardLevelBadge" class="text-[10px] font-semibold text-emerald-100/75 bg-black/15 px-2 py-0.5 rounded-full backdrop-blur-sm">
-            35% Liquid
+          <span id="cardLevelBadge" class="text-[10px] font-semibold text-emerald-100/80 bg-black/15 px-2.5 py-0.5 rounded-full backdrop-blur-sm">
+            35% &bull; Silky
           </span>
         </div>
 
@@ -155,24 +152,24 @@
         <div class="flex items-end justify-between">
           <div class="flex flex-col">
             <!-- Live Digital Clock -->
-            <div class="flex items-baseline gap-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.2)]">
-              <span id="clockHM" class="text-[44px] leading-none font-extrabold text-white tracking-tight">01:27</span>
+            <div class="flex items-baseline gap-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
+              <span id="clockHM" class="text-[44px] leading-none font-extrabold text-white tracking-tight">01:45</span>
               <span id="clockSecAmPm" class="text-sm font-semibold text-emerald-100/90 tracking-wide">00 AM</span>
             </div>
             <!-- Live Date Line -->
-            <p id="clockDate" class="mt-2 text-[12.5px] font-medium text-emerald-50/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.2)]">
+            <p id="clockDate" class="mt-2 text-[12.5px] font-medium text-emerald-50/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.18)]">
               Monday 7 December 2026 &bull; Kolkata
             </p>
           </div>
 
-          <!-- Bottom-right Decorative Artistic SVG Emblem (Guitar, Paintbrush, Pencil) -->
-          <div class="w-[82px] h-[82px] -mb-2 -mr-1 opacity-95 drop-shadow-[0_4px_8px_rgba(0,0,0,0.22)]">
+          <!-- Bottom-right Minimal Artistic SVG Emblem (Guitar, Paintbrush, Pencil) -->
+          <div class="w-[82px] h-[82px] -mb-2 -mr-1 opacity-95 drop-shadow-[0_4px_10px_rgba(0,0,0,0.2)]">
             <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-              <!-- Leafy accent behind -->
-              <path d="M72 86 C80 65, 92 52, 96 36 C86 44, 76 58, 70 76 Z" fill="#991b1b" opacity="0.85"/>
+              <!-- Leafy accent -->
+              <path d="M72 86 C80 65, 92 52, 96 36 C86 44, 76 58, 70 76 Z" fill="#991b1b" opacity="0.82"/>
               <path d="M74 68 C82 62, 88 58, 94 52" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/>
 
-              <!-- Paintbrush (left angled) -->
+              <!-- Paintbrush -->
               <g transform="rotate(-24 44 76)">
                 <rect x="40" y="54" width="6" height="44" rx="3" fill="#d97706"/>
                 <rect x="39.5" y="47" width="7" height="8" rx="1" fill="#e2e8f0"/>
@@ -180,10 +177,10 @@
                 <path d="M43 32 C41 36, 41 40, 43 42 C45 40, 45 36, 43 32 Z" fill="#fb923c"/>
               </g>
 
-              <!-- Ribbon / Ballet shoe soft coral accent -->
+              <!-- Soft coral ribbon -->
               <path d="M48 86 C42 66, 42 46, 50 32 C54 44, 54 64, 56 86 Z" fill="#fda4af" opacity="0.9"/>
 
-              <!-- Pencil (right angled) -->
+              <!-- Pencil -->
               <g transform="rotate(34 86 76)">
                 <rect x="82" y="42" width="8" height="48" rx="2" fill="#facc15"/>
                 <rect x="82" y="42" width="3" height="48" fill="#eab308"/>
@@ -191,32 +188,28 @@
                 <polygon points="84.7,35 87.3,35 86,32" fill="#1e293b"/>
               </g>
 
-              <!-- Stylized Acoustic Guitar (center front) -->
+              <!-- Stylized Acoustic Guitar -->
               <rect x="61" y="20" width="5" height="44" rx="2" fill="#7c2d12"/>
               <rect x="59.5" y="16" width="8" height="7" rx="2" fill="#451a03"/>
-              <!-- Guitar body -->
               <path d="M63.5 54 C55 54, 51 60, 53 67 C54 70, 52 73, 50 78 C47 86, 52 98, 63.5 98 C75 98, 80 86, 77 78 C75 73, 73 70, 74 67 C76 60, 72 54, 63.5 54 Z" fill="#ea580c"/>
               <path d="M63.5 54 C69 54, 73 60, 71 67 C70 70, 72 73, 74 78 C76 85, 72 96, 63.5 98 C75 98, 80 86, 77 78 C75 73, 73 70, 74 67 C76 60, 72 54, 63.5 54 Z" fill="#c2410c"/>
-              <!-- Soundhole & Bridge -->
               <circle cx="63.5" cy="72" r="5" fill="#431407"/>
               <rect x="58" y="83" width="11" height="3" rx="1.5" fill="#431407"/>
-              <!-- Strings -->
               <line x1="62.5" y1="22" x2="62.5" y2="83" stroke="#fef3c7" stroke-width="0.8" opacity="0.8"/>
               <line x1="64.5" y1="22" x2="64.5" y2="83" stroke="#fef3c7" stroke-width="0.8" opacity="0.8"/>
-              <!-- Base shadow -->
-              <ellipse cx="64" cy="99" rx="24" ry="3.5" fill="#064e3b" opacity="0.45"/>
+              <ellipse cx="64" cy="99" rx="24" ry="3.5" fill="#064e3b" opacity="0.38"/>
             </svg>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE TESTING CONTROLS PANEL -->
-    <section class="flex flex-col gap-3.5 mt-1">
+    <!-- INTERACTIVE CONTROLS PANEL -->
+    <section class="flex flex-col gap-3.5 mt-0.5">
       <!-- Section Header -->
       <div class="flex items-center justify-between px-1">
         <h2 class="text-[12px] font-extrabold tracking-wider text-emerald-950/80 uppercase">
-          Water Effect Controls
+          Silky Water Controls
         </h2>
         <span
           id="tiltBadge"
@@ -227,20 +220,17 @@
       </div>
 
       <!-- Card 1: Gyroscope Sensor Activation -->
-      <div class="bg-white rounded-2xl p-4 shadow-[0_4px_16px_rgba(6,95,70,0.05)] border border-emerald-100/70 flex flex-col gap-3">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center shrink-0">
-              <!-- Gyroscope / Phone Tilt Icon -->
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                <rect x="7" y="2" width="10" height="20" rx="2" ry="2" transform="rotate(-12 12 12)"/>
-                <path d="M12 18h.01" transform="rotate(-12 12 12)"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-[15px] font-bold text-emerald-950">Gyroscope Sensor</h3>
-              <p id="sensorStatus" class="text-xs text-slate-500">Tap button to enable phone tilt</p>
-            </div>
+      <div class="bg-white rounded-2xl p-4 shadow-[0_4px_18px_rgba(6,95,70,0.05)] border border-emerald-100/70 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <rect x="7" y="2" width="10" height="20" rx="2" ry="2" transform="rotate(-12 12 12)"/>
+              <path d="M12 18h.01" transform="rotate(-12 12 12)"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-[15px] font-bold text-emerald-950">Gyroscope Sensor</h3>
+            <p id="sensorStatus" class="text-xs text-slate-500">Tap below to glide water with phone tilt</p>
           </div>
         </div>
 
@@ -256,8 +246,8 @@
         </button>
       </div>
 
-      <!-- Card 2: Sliders (Water Level & Manual Tilt Test) -->
-      <div class="bg-white rounded-2xl p-4 shadow-[0_4px_16px_rgba(6,95,70,0.05)] border border-emerald-100/70 flex flex-col gap-4">
+      <!-- Card 2: Sliders (Water Level, Water Softness & Manual Tilt) -->
+      <div class="bg-white rounded-2xl p-4 shadow-[0_4px_18px_rgba(6,95,70,0.05)] border border-emerald-100/70 flex flex-col gap-4">
         <!-- Slider 1: Water Level -->
         <div class="flex flex-col gap-2">
           <div class="flex items-center justify-between">
@@ -269,63 +259,79 @@
 
         <div class="h-px bg-emerald-100/70"></div>
 
-        <!-- Slider 2: Manual Tilt Test -->
+        <!-- Slider 2: Water Softness -->
         <div class="flex flex-col gap-2">
           <div class="flex items-center justify-between">
-            <label for="tiltSlider" class="text-sm font-bold text-emerald-950">Manual Tilt Test</label>
+            <label for="softnessSlider" class="text-sm font-bold text-emerald-950">Water Softness</label>
+            <span id="softnessValue" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">85% (Ultra-Soft)</span>
+          </div>
+          <input id="softnessSlider" type="range" min="20" max="100" value="85" />
+          <div class="flex justify-between text-[10px] font-medium text-slate-400 px-0.5">
+            <span>Lively</span>
+            <span>Silky</span>
+            <span>Dreamy Mist</span>
+          </div>
+        </div>
+
+        <div class="h-px bg-emerald-100/70"></div>
+
+        <!-- Slider 3: Manual Tilt -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <label for="tiltSlider" class="text-sm font-bold text-emerald-950">Manual Tilt</label>
             <div class="flex items-center gap-1.5">
               <button
                 id="resetTiltBtn"
                 type="button"
                 class="text-[11px] font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition active:scale-95"
               >
-                Reset
+                Center
               </button>
               <button
-                id="splashBtn"
+                id="rippleBtn"
                 type="button"
                 class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 px-2.5 py-1 rounded-lg transition active:scale-95"
               >
-                Splash!
+                Gentle Ripple
               </button>
             </div>
           </div>
-          <input id="tiltSlider" type="range" min="-45" max="45" value="0" />
+          <input id="tiltSlider" type="range" min="-35" max="35" value="0" />
           <div class="flex justify-between text-[10px] font-medium text-slate-400 px-0.5">
-            <span>-45&deg; Left</span>
+            <span>-35&deg; Left</span>
             <span>0&deg; Flat</span>
-            <span>+45&deg; Right</span>
+            <span>+35&deg; Right</span>
           </div>
         </div>
       </div>
 
-      <!-- Card 3: Water Theme / Opacity Pills -->
-      <div class="bg-white rounded-2xl p-4 shadow-[0_4px_16px_rgba(6,95,70,0.05)] border border-emerald-100/70 flex flex-col gap-3">
+      <!-- Card 3: Wave Style Pills -->
+      <div class="bg-white rounded-2xl p-4 shadow-[0_4px_18px_rgba(6,95,70,0.05)] border border-emerald-100/70 flex flex-col gap-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-emerald-950">Water Style</h3>
-          <span class="text-[11px] text-slate-400 font-medium">Tap card to splash</span>
+          <h3 class="text-sm font-bold text-emerald-950">Wave Style</h3>
+          <span class="text-[11px] text-slate-400 font-medium">Tap anywhere on card to ripple</span>
         </div>
         <div class="grid grid-cols-3 gap-2" id="themePills">
           <button
             type="button"
-            data-theme="glass"
+            data-theme="mist"
             class="theme-pill py-2 px-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-emerald-600 text-white border-emerald-600 shadow-sm"
           >
-            Subtle Glass
+            Silky Mist
           </button>
           <button
             type="button"
-            data-theme="mint"
+            data-theme="aqua"
             class="theme-pill py-2 px-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-emerald-50/70 text-emerald-800 border-emerald-200/70 hover:bg-emerald-100/70"
           >
-            Bright Mint
+            Soft Aqua
           </button>
           <button
             type="button"
-            data-theme="lagoon"
+            data-theme="velvet"
             class="theme-pill py-2 px-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-emerald-50/70 text-emerald-800 border-emerald-200/70 hover:bg-emerald-100/70"
           >
-            Deep Lagoon
+            Velvet Deep
           </button>
         </div>
       </div>
@@ -337,9 +343,9 @@
     (function () {
       'use strict';
 
-      // ==========================================
+      // ======================================================
       // 1. LIVE CLOCK & DATE UPDATER (KOLKATA)
-      // ==========================================
+      // ======================================================
       const clockHM = document.getElementById('clockHM');
       const clockSecAmPm = document.getElementById('clockSecAmPm');
       const clockDate = document.getElementById('clockDate');
@@ -351,9 +357,8 @@
         const seconds = String(now.getSeconds()).padStart(2, '0');
         const ampm = hours >= 12 ? 'PM' : 'AM';
         hours = hours % 12 || 12;
-        const hoursStr = String(hours).padStart(2, '0');
 
-        clockHM.textContent = `${hoursStr}:${minutes}`;
+        clockHM.textContent = `${String(hours).padStart(2, '0')}:${minutes}`;
         clockSecAmPm.textContent = `${seconds} ${ampm}`;
 
         const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -361,85 +366,97 @@
           'January', 'February', 'March', 'April', 'May', 'June',
           'July', 'August', 'September', 'October', 'November', 'December'
         ];
-        const dayName = days[now.getDay()];
-        const dateNum = now.getDate();
-        const monthName = months[now.getMonth()];
-        const year = now.getFullYear();
 
-        clockDate.innerHTML = `${dayName} ${dateNum} ${monthName} ${year} &bull; Kolkata`;
+        clockDate.innerHTML = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} &bull; Kolkata`;
       }
 
       updateClock();
       setInterval(updateClock, 1000);
 
-      // ==========================================
-      // 2. WATER PHYSICS & CANVAS ENGINE
-      // ==========================================
+      // ======================================================
+      // 2. ULTRA-SOFT 48-NODE SPRING FLUID ENGINE
+      // ======================================================
       const canvas = document.getElementById('waterCanvas');
       const ctx = canvas.getContext('2d');
       const timeCard = document.getElementById('timeCard');
 
-      // Water color themes (designed so white clock text stays crisp)
+      // 3 Soft Themes — zero harsh strokes, pure translucent gradients + mist glow
       const THEMES = {
-        glass: {
-          back: 'rgba(167, 243, 208, 0.14)',
-          mid: 'rgba(110, 231, 183, 0.22)',
-          frontTop: 'rgba(209, 250, 229, 0.34)',
-          frontBottom: 'rgba(52, 211, 153, 0.18)',
-          foam: 'rgba(255, 255, 255, 0.38)',
-          bubble: 'rgba(255, 255, 255, 0.32)',
+        mist: {
+          name: 'Silky',
+          backTop: 'rgba(209, 250, 229, 0.14)',
+          backBot: 'rgba(110, 231, 183, 0.04)',
+          midTop: 'rgba(236, 253, 245, 0.20)',
+          midBot: 'rgba(52, 211, 153, 0.08)',
+          frontTop: 'rgba(255, 255, 255, 0.28)',
+          frontMid: 'rgba(167, 243, 208, 0.18)',
+          frontBot: 'rgba(16, 185, 129, 0.08)',
+          glow: 'rgba(236, 253, 245, 0.35)',
+          bubble: 'rgba(255, 255, 255, 0.24)',
         },
-        mint: {
-          back: 'rgba(52, 211, 153, 0.24)',
-          mid: 'rgba(16, 185, 129, 0.34)',
-          frontTop: 'rgba(110, 231, 183, 0.48)',
-          frontBottom: 'rgba(5, 150, 105, 0.38)',
-          foam: 'rgba(236, 253, 245, 0.55)',
-          bubble: 'rgba(236, 253, 245, 0.42)',
+        aqua: {
+          name: 'Aqua',
+          backTop: 'rgba(153, 246, 228, 0.16)',
+          backBot: 'rgba(45, 212, 191, 0.05)',
+          midTop: 'rgba(165, 243, 252, 0.22)',
+          midBot: 'rgba(20, 184, 166, 0.10)',
+          frontTop: 'rgba(207, 250, 254, 0.32)',
+          frontMid: 'rgba(94, 234, 212, 0.22)',
+          frontBot: 'rgba(13, 148, 136, 0.12)',
+          glow: 'rgba(165, 243, 252, 0.42)',
+          bubble: 'rgba(207, 250, 254, 0.28)',
         },
-        lagoon: {
-          back: 'rgba(6, 78, 59, 0.28)',
-          mid: 'rgba(4, 120, 87, 0.38)',
-          frontTop: 'rgba(20, 184, 166, 0.42)',
-          frontBottom: 'rgba(6, 78, 59, 0.55)',
-          foam: 'rgba(153, 246, 228, 0.45)',
-          bubble: 'rgba(153, 246, 228, 0.35)',
+        velvet: {
+          name: 'Velvet',
+          backTop: 'rgba(6, 78, 59, 0.22)',
+          backBot: 'rgba(2, 44, 34, 0.12)',
+          midTop: 'rgba(4, 120, 87, 0.26)',
+          midBot: 'rgba(6, 78, 59, 0.18)',
+          frontTop: 'rgba(167, 243, 208, 0.24)',
+          frontMid: 'rgba(6, 95, 70, 0.32)',
+          frontBot: 'rgba(2, 44, 34, 0.40)',
+          glow: 'rgba(110, 231, 183, 0.30)',
+          bubble: 'rgba(167, 243, 208, 0.22)',
         },
       };
 
-      let currentTheme = THEMES.glass;
+      let currentTheme = THEMES.mist;
 
-      // Physics State
+      // 1D Soft Spring-Wave Nodes (48 smooth nodes across card width)
+      const NODE_COUNT = 48;
+      const nodes = Array.from({ length: NODE_COUNT }, () => ({
+        y: 0,     // vertical displacement from tilted surface
+        vy: 0,    // vertical velocity
+      }));
+
+      // Fluid State
       const state = {
-        waterLevel: 0.35,       // 0.15 to 0.75
+        waterLevel: 0.35,
         targetLevel: 0.35,
-        betaOffset: 0,          // subtle vertical shift from front/back tilt
+        softness: 0.85,        // 0.20 to 1.00 (higher = softer, silkier, gentler)
+        betaOffset: 0,
 
-        targetAngleDeg: 0,      // target tilt angle in degrees (-50 to +50)
-        currentAngleDeg: 0,     // smoothed angle
-        angleVelocity: 0,       // spring velocity
+        targetTiltDeg: 0,      // -35 to +35 deg
+        smoothTiltDeg: 0,      // heavily low-pass filtered tilt
+        prevSmoothTilt: 0,
 
-        sloshEnergy: 0,         // dynamic wave amplitude boost from sudden tilt
-        phase: 0,               // continuous wave animation phase
-
-        sensorActive: false,
+        time: 0,
         lastGamma: 0,
       };
 
-      // Micro-bubbles array
+      // Ultra-subtle micro-bubbles
       const bubbles = [];
-      const BUBBLE_COUNT = 16;
+      const BUBBLE_COUNT = 12;
 
-      function initBubbles(width, height) {
+      function initBubbles(w, h) {
         bubbles.length = 0;
         for (let i = 0; i < BUBBLE_COUNT; i++) {
           bubbles.push({
-            x: Math.random() * width,
-            y: height - Math.random() * (height * 0.5),
-            r: 1.2 + Math.random() * 2.4,
-            speedY: 0.25 + Math.random() * 0.55,
-            wobblePhase: Math.random() * Math.PI * 2,
-            alpha: 0.25 + Math.random() * 0.55,
+            x: Math.random() * w,
+            y: h - Math.random() * (h * 0.45),
+            r: 1.0 + Math.random() * 1.8,
+            speedY: 0.16 + Math.random() * 0.32,
+            phase: Math.random() * Math.PI * 2,
           });
         }
       }
@@ -456,174 +473,232 @@
         canvas.width = Math.round(canvasW * dpr);
         canvas.height = Math.round(canvasH * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (bubbles.length === 0) {
-          initBubbles(canvasW, canvasH);
-        }
+        if (bubbles.length === 0) initBubbles(canvasW, canvasH);
       }
 
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
-      // Trigger a realistic splash / ripple impulse
-      function triggerSplash(strength = 10) {
-        state.sloshEnergy = Math.min(20, state.sloshEnergy + strength);
-        state.angleVelocity += (Math.random() > 0.5 ? 1 : -1) * 2.5;
-      }
+      // Create a soft, pillowy ripple at a normalized X position (0..1)
+      function createSoftRipple(normX = 0.5, strength = 1.0) {
+        const centerIdx = Math.round(normX * (NODE_COUNT - 1));
+        const radius = 6;
+        // Scale down strength as softness increases for gentler feel
+        const amp = (4.8 - state.softness * 2.2) * strength;
 
-      // Draw a single sine wave layer in rotated gravity space
-      function drawWaveLayer(options) {
-        const {
-          baseY,
-          amplitude,
-          wavelength,
-          phaseOffset,
-          fillStyle,
-          strokeFoam,
-        } = options;
-
-        // Overshoot width so rotated water never exposes corners
-        const extra = Math.max(canvasW, canvasH) * 0.85;
-        const startX = -extra;
-        const endX = canvasW + extra;
-        const step = 8;
-
-        ctx.beginPath();
-        ctx.moveTo(startX, canvasH + extra);
-
-        for (let x = startX; x <= endX; x += step) {
-          const y =
-            baseY +
-            Math.sin(x * wavelength + state.phase + phaseOffset) * amplitude +
-            Math.cos(x * (wavelength * 0.55) - state.phase * 0.8 + phaseOffset) * (amplitude * 0.35);
-          ctx.lineTo(x, y);
-        }
-
-        ctx.lineTo(endX, canvasH + extra);
-        ctx.closePath();
-        ctx.fillStyle = fillStyle;
-        ctx.fill();
-
-        // Optional subtle foam highlight along top crest
-        if (strokeFoam) {
-          ctx.beginPath();
-          for (let x = startX; x <= endX; x += step) {
-            const y =
-              baseY +
-              Math.sin(x * wavelength + state.phase + phaseOffset) * amplitude +
-              Math.cos(x * (wavelength * 0.55) - state.phase * 0.8 + phaseOffset) * (amplitude * 0.35);
-            if (x === startX) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+        for (let i = -radius; i <= radius; i++) {
+          const idx = centerIdx + i;
+          if (idx >= 0 && idx < NODE_COUNT) {
+            const falloff = Math.cos((i / radius) * (Math.PI / 2));
+            nodes[idx].vy += amp * falloff * falloff;
           }
-          ctx.strokeStyle = currentTheme.foam;
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
         }
       }
 
-      // Main Animation Loop
-      function animate() {
+      // Update 1D spring-wave physics
+      function stepFluidPhysics() {
         // 1. Smoothly lerp water level
-        const effectiveTargetLevel = Math.max(0.12, Math.min(0.82, state.targetLevel + state.betaOffset));
-        state.waterLevel += (effectiveTargetLevel - state.waterLevel) * 0.08;
+        const desiredLevel = Math.max(0.12, Math.min(0.80, state.targetLevel + state.betaOffset));
+        state.waterLevel += (desiredLevel - state.waterLevel) * 0.05;
 
-        // 2. Spring-damper physics for gravity angle (smooth, no jitter, natural overshoot)
-        const stiffness = 0.085;
-        const damping = 0.82;
-        const force = (state.targetAngleDeg - state.currentAngleDeg) * stiffness;
-        state.angleVelocity = (state.angleVelocity + force) * damping;
-        state.currentAngleDeg += state.angleVelocity;
+        // 2. Heavy low-pass filter on tilt angle (eliminates stiffness/hardness)
+        const tiltLerp = 0.065 - state.softness * 0.032; // ~0.033 at 85% softness
+        state.prevSmoothTilt = state.smoothTiltDeg;
+        state.smoothTiltDeg += (state.targetTiltDeg - state.smoothTiltDeg) * tiltLerp;
 
-        // 3. Decay slosh energy gradually
-        state.sloshEnergy *= 0.945;
+        // 3. Inject gentle slosh inertia into the spring nodes when tilt changes
+        const tiltDelta = state.smoothTiltDeg - state.prevSmoothTilt;
+        if (Math.abs(tiltDelta) > 0.005) {
+          const sloshForce = tiltDelta * (0.38 - state.softness * 0.16);
+          for (let i = 0; i < NODE_COUNT; i++) {
+            // Left and right sides move gently in opposite vertical directions
+            const normalizedPos = (i / (NODE_COUNT - 1)) * 2 - 1; // -1 to +1
+            nodes[i].vy -= normalizedPos * sloshForce;
+          }
+        }
 
-        // 4. Advance wave phase (faster when sloshing)
-        state.phase += 0.035 + state.sloshEnergy * 0.005;
+        // 4. Soft spring-damper integration
+        const tension = 0.018 - state.softness * 0.008;  // very low stiffness
+        const damping = 0.945 + state.softness * 0.02;   // silky long decay
+        const spread = 0.18;                             // smooth neighbor wave propagation
 
-        // Clear canvas
+        for (let i = 0; i < NODE_COUNT; i++) {
+          const n = nodes[i];
+          n.vy += -tension * n.y;
+          n.vy *= damping;
+          n.y += n.vy;
+        }
+
+        // Propagate waves smoothly to neighbors (2 gentle passes)
+        for (let pass = 0; pass < 2; pass++) {
+          for (let i = 0; i < NODE_COUNT; i++) {
+            if (i > 0) {
+              const dLeft = spread * (nodes[i].y - nodes[i - 1].y);
+              nodes[i - 1].vy += dLeft;
+            }
+            if (i < NODE_COUNT - 1) {
+              const dRight = spread * (nodes[i].y - nodes[i + 1].y);
+              nodes[i + 1].vy += dRight;
+            }
+          }
+        }
+
+        // Slow ambient time drift
+        state.time += 0.022 - state.softness * 0.006;
+      }
+
+      // Compute smooth surface Y for a given node index & layer parameters
+      function getLayerPoints(baseY, tiltSlope, layerCfg) {
+        const pts = [];
+        const stepX = canvasW / (NODE_COUNT - 1);
+        const ambientScale = 1.0 - state.softness * 0.25;
+
+        for (let i = 0; i < NODE_COUNT; i++) {
+          const x = i * stepX;
+          const normX = i / (NODE_COUNT - 1) - 0.5; // -0.5 to +0.5
+
+          // Gentle tilted water plane (fluid stays horizontal with gravity)
+          const tiltY = normX * canvasW * tiltSlope * layerCfg.tiltFactor;
+
+          // Slow multi-harmonic organic sine drift
+          const drift =
+            Math.sin(i * layerCfg.freq1 + state.time * layerCfg.speed + layerCfg.phase) * (layerCfg.amp * ambientScale) +
+            Math.cos(i * layerCfg.freq2 - state.time * (layerCfg.speed * 0.7) + layerCfg.phase) * (layerCfg.amp * 0.45 * ambientScale);
+
+          // Combine with 1D spring-wave displacement
+          const springY = nodes[i].y * layerCfg.springScale;
+
+          pts.push({
+            x,
+            y: baseY + layerCfg.yOffset + tiltY + drift + springY,
+          });
+        }
+        return pts;
+      }
+
+      // Draw a silky Bezier-interpolated liquid layer (ZERO hard strokes)
+      function drawSilkyLayer(pts, gradient, useSoftGlow) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(-4, canvasH + 10);
+        ctx.lineTo(pts[0].x, pts[0].y);
+
+        // Quadratic Bezier curve through midpoints for ultra-smooth organic wave
+        for (let i = 0; i < pts.length - 1; i++) {
+          const xc = (pts[i].x + pts[i + 1].x) * 0.5;
+          const yc = (pts[i].y + pts[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+        }
+
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last.x, last.y);
+        ctx.lineTo(canvasW + 4, canvasH + 10);
+        ctx.closePath();
+
+        if (useSoftGlow) {
+          ctx.shadowColor = currentTheme.glow;
+          ctx.shadowBlur = 10 + state.softness * 10;
+          ctx.shadowOffsetY = -2;
+        }
+
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Main 60fps Render Loop
+      function animate() {
+        stepFluidPhysics();
         ctx.clearRect(0, 0, canvasW, canvasH);
 
-        // Water surface Y coordinate (0 = top, canvasH = bottom)
-        const surfaceY = canvasH * (1 - state.waterLevel);
-        const pivotX = canvasW * 0.5;
-        const pivotY = surfaceY;
+        const baseY = canvasH * (1 - state.waterLevel);
+        // Convert smoothed tilt angle to gentle slope (tan of negative angle)
+        const tiltRad = (-state.smoothTiltDeg * Math.PI) / 180;
+        const tiltSlope = Math.tan(tiltRad) * 0.78;
 
-        // Inverse rotation so water stays horizontal with gravity as phone tilts
-        const angleRad = (-state.currentAngleDeg * Math.PI) / 180;
-
-        ctx.save();
-        ctx.translate(pivotX, pivotY);
-        ctx.rotate(angleRad);
-        ctx.translate(-pivotX, -pivotY);
-
-        // Dynamic wave amplitudes
-        const baseAmp = 4.2 + state.sloshEnergy * 0.75;
-
-        // Layer 1: Back wave (slower, gentler)
-        drawWaveLayer({
-          baseY: surfaceY - 3,
-          amplitude: baseAmp * 0.85,
-          wavelength: 0.014,
-          phaseOffset: 2.1,
-          fillStyle: currentTheme.back,
-          strokeFoam: false,
+        // 1. Back Layer (slowest, softest mist depth)
+        const backPts = getLayerPoints(baseY, tiltSlope, {
+          yOffset: -6,
+          tiltFactor: 0.88,
+          freq1: 0.14,
+          freq2: 0.08,
+          speed: 0.75,
+          phase: 2.2,
+          amp: 3.4,
+          springScale: 0.55,
         });
+        const backGrad = ctx.createLinearGradient(0, baseY - 24, 0, canvasH);
+        backGrad.addColorStop(0, currentTheme.backTop);
+        backGrad.addColorStop(1, currentTheme.backBot);
+        drawSilkyLayer(backPts, backGrad, false);
 
-        // Layer 2: Middle wave
-        drawWaveLayer({
-          baseY: surfaceY + 1,
-          amplitude: baseAmp * 1.0,
-          wavelength: 0.018,
-          phaseOffset: 0.9,
-          fillStyle: currentTheme.mid,
-          strokeFoam: false,
+        // 2. Middle Layer (gentle lag & depth)
+        const midPts = getLayerPoints(baseY, tiltSlope, {
+          yOffset: -1,
+          tiltFactor: 0.95,
+          freq1: 0.17,
+          freq2: 0.10,
+          speed: 0.95,
+          phase: 1.0,
+          amp: 3.0,
+          springScale: 0.78,
         });
+        const midGrad = ctx.createLinearGradient(0, baseY - 18, 0, canvasH);
+        midGrad.addColorStop(0, currentTheme.midTop);
+        midGrad.addColorStop(1, currentTheme.midBot);
+        drawSilkyLayer(midPts, midGrad, false);
 
-        // Layer 3: Front wave with vertical gradient & soft foam crest
-        const frontGrad = ctx.createLinearGradient(0, surfaceY - 10, 0, canvasH + 40);
+        // 3. Front Layer (silky gradient + delicate soft mist glow, NO sharp stroke)
+        const frontPts = getLayerPoints(baseY, tiltSlope, {
+          yOffset: 4,
+          tiltFactor: 1.0,
+          freq1: 0.20,
+          freq2: 0.11,
+          speed: 1.1,
+          phase: 0,
+          amp: 2.6,
+          springScale: 1.0,
+        });
+        const frontGrad = ctx.createLinearGradient(0, baseY - 12, 0, canvasH);
         frontGrad.addColorStop(0, currentTheme.frontTop);
-        frontGrad.addColorStop(1, currentTheme.frontBottom);
+        frontGrad.addColorStop(0.45, currentTheme.frontMid);
+        frontGrad.addColorStop(1, currentTheme.frontBot);
+        drawSilkyLayer(frontPts, frontGrad, true);
 
-        drawWaveLayer({
-          baseY: surfaceY + 4,
-          amplitude: baseAmp * 1.15,
-          wavelength: 0.021,
-          phaseOffset: 0,
-          fillStyle: frontGrad,
-          strokeFoam: true,
-        });
-
-        // Subtle rising micro-bubbles inside the water layer
+        // 4. Ultra-subtle rising soft bubbles
+        ctx.save();
         ctx.fillStyle = currentTheme.bubble;
         for (let i = 0; i < bubbles.length; i++) {
           const b = bubbles[i];
           b.y -= b.speedY;
-          b.wobblePhase += 0.04;
-          const bx = b.x + Math.sin(b.wobblePhase) * 3;
+          b.phase += 0.025;
+          const bx = b.x + Math.sin(b.phase) * 2.5;
 
-          // Reset bubble when it reaches the water surface
-          if (b.y < surfaceY + 8) {
+          // Estimate local surface Y at bubble's X
+          const idx = Math.max(0, Math.min(NODE_COUNT - 1, Math.round((bx / canvasW) * (NODE_COUNT - 1))));
+          const localSurfaceY = frontPts[idx].y;
+
+          if (b.y < localSurfaceY + 8) {
             b.y = canvasH + 6;
             b.x = Math.random() * canvasW;
           }
 
-          if (b.y > surfaceY + 6) {
+          if (b.y > localSurfaceY + 10) {
             ctx.beginPath();
             ctx.arc(bx, b.y, b.r, 0, Math.PI * 2);
             ctx.fill();
           }
         }
-
         ctx.restore();
 
         requestAnimationFrame(animate);
       }
 
-      // Start animation loop
       requestAnimationFrame(animate);
 
-      // ==========================================
+      // ======================================================
       // 3. GYROSCOPE / DEVICE ORIENTATION SENSOR
-      // ==========================================
+      // ======================================================
       const enableGyroBtn = document.getElementById('enableGyroBtn');
       const sensorStatus = document.getElementById('sensorStatus');
       const tiltBadge = document.getElementById('tiltBadge');
@@ -633,57 +708,42 @@
 
       function handleOrientation(event) {
         if (event.gamma === null || typeof event.gamma === 'undefined') return;
-
         receivedSensorData = true;
-        // Clamp left/right tilt between -50 and +50 degrees
-        const gamma = Math.max(-50, Math.min(50, event.gamma));
 
-        // Calculate angular velocity for sloshing ripples
-        const deltaGamma = Math.abs(gamma - state.lastGamma);
-        if (deltaGamma > 0.6) {
-          state.sloshEnergy = Math.min(18, state.sloshEnergy + deltaGamma * 0.45);
-        }
-        state.lastGamma = gamma;
+        // Clamp left/right tilt gently between -35 and +35 degrees
+        const gamma = Math.max(-35, Math.min(35, event.gamma));
+        state.targetTiltDeg = gamma;
 
-        state.targetAngleDeg = gamma;
-
-        // Subtle front/back tilt (beta) shifts water level slightly
+        // Subtle front/back tilt (beta) shifts water level very softly
         if (typeof event.beta === 'number') {
-          const normalizedBeta = Math.max(-30, Math.min(30, event.beta - 45));
-          state.betaOffset = (normalizedBeta / 30) * 0.04;
+          const normBeta = Math.max(-25, Math.min(25, event.beta - 45));
+          state.betaOffset = (normBeta / 25) * 0.035;
         }
 
-        // Sync UI readouts
         const rounded = Math.round(gamma);
         tiltBadge.textContent = `Tilt: ${rounded}°`;
-        tiltSlider.value = Math.max(-45, Math.min(45, rounded));
+        tiltSlider.value = rounded;
       }
 
       async function activateGyroscope() {
         try {
-          // Check if DeviceOrientationEvent exists
           if (typeof DeviceOrientationEvent === 'undefined') {
-            sensorStatus.textContent = 'Sensor not supported on this device. Use Manual Tilt.';
+            sensorStatus.textContent = 'Sensor not supported here. Use Manual Tilt below.';
             return;
           }
 
-          // iOS 13+ requires explicit permission on user gesture
           if (typeof DeviceOrientationEvent.requestPermission === 'function') {
             const response = await DeviceOrientationEvent.requestPermission();
             if (response === 'granted') {
               window.addEventListener('deviceorientation', handleOrientation);
-              state.sensorActive = true;
               setSensorActiveUI();
             } else {
               sensorStatus.textContent = 'Permission denied. Use Manual Tilt slider below.';
             }
           } else {
-            // Android / Standard browsers
             window.addEventListener('deviceorientation', handleOrientation);
-            state.sensorActive = true;
             setSensorActiveUI();
 
-            // Check after 1.5s if sensor actually fired (e.g. desktop or non-HTTPS)
             setTimeout(() => {
               if (!receivedSensorData) {
                 sensorStatus.textContent = 'Listening... (Needs mobile + HTTPS, or use Manual Tilt)';
@@ -691,12 +751,12 @@
             }, 1500);
           }
         } catch (err) {
-          sensorStatus.textContent = 'Could not access sensor. Use Manual Tilt slider.';
+          sensorStatus.textContent = 'Sensor unavailable. Use Manual Tilt slider below.';
         }
       }
 
       function setSensorActiveUI() {
-        sensorStatus.textContent = 'Gyroscope active! Tilt your phone left or right.';
+        sensorStatus.textContent = 'Gyroscope active! Tilt your phone gently left or right.';
         enableGyroBtn.innerHTML = `
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
@@ -705,67 +765,79 @@
         `;
         enableGyroBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
         enableGyroBtn.classList.add('bg-emerald-800');
-        triggerSplash(8);
+        createSoftRipple(0.5, 0.9);
       }
 
       enableGyroBtn.addEventListener('click', activateGyroscope);
 
-      // ==========================================
-      // 4. INTERACTIVE CONTROLS & SLIDERS
-      // ==========================================
+      // ======================================================
+      // 4. INTERACTIVE CONTROLS & TAP-AT-X RIPPLE
+      // ======================================================
       const levelSlider = document.getElementById('levelSlider');
       const levelValue = document.getElementById('levelValue');
       const cardLevelBadge = document.getElementById('cardLevelBadge');
+      const softnessSlider = document.getElementById('softnessSlider');
+      const softnessValue = document.getElementById('softnessValue');
       const resetTiltBtn = document.getElementById('resetTiltBtn');
-      const splashBtn = document.getElementById('splashBtn');
-      const splashHeaderBtn = document.getElementById('splashHeaderBtn');
+      const rippleBtn = document.getElementById('rippleBtn');
+      const gentleHeaderBtn = document.getElementById('gentleHeaderBtn');
       const themePills = document.querySelectorAll('.theme-pill');
+
+      function updateCardBadge() {
+        cardLevelBadge.innerHTML = `${Math.round(state.targetLevel * 100)}% &bull; ${currentTheme.name}`;
+      }
 
       // Water Level Slider
       levelSlider.addEventListener('input', (e) => {
         const val = Number(e.target.value);
         state.targetLevel = val / 100;
         levelValue.textContent = `${val}%`;
-        cardLevelBadge.textContent = `${val}% Liquid`;
-        state.sloshEnergy = Math.min(12, state.sloshEnergy + 1.2);
+        updateCardBadge();
+      });
+
+      // Water Softness Slider
+      softnessSlider.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        state.softness = val / 100;
+        const label = val >= 80 ? 'Ultra-Soft' : val >= 50 ? 'Silky' : 'Lively';
+        softnessValue.textContent = `${val}% (${label})`;
       });
 
       // Manual Tilt Slider
-      let lastManualTilt = 0;
       tiltSlider.addEventListener('input', (e) => {
         const val = Number(e.target.value);
-        const diff = Math.abs(val - lastManualTilt);
-        lastManualTilt = val;
-
-        state.targetAngleDeg = val;
-        state.sloshEnergy = Math.min(18, state.sloshEnergy + diff * 0.45);
+        state.targetTiltDeg = val;
         tiltBadge.textContent = `Tilt: ${val}°`;
       });
 
-      // Reset Tilt Button
+      // Center / Reset Tilt Button
       resetTiltBtn.addEventListener('click', () => {
-        state.targetAngleDeg = 0;
+        state.targetTiltDeg = 0;
         state.betaOffset = 0;
-        lastManualTilt = 0;
         tiltSlider.value = 0;
         tiltBadge.textContent = 'Tilt: 0°';
-        triggerSplash(6);
       });
 
-      // Splash Triggers
-      splashBtn.addEventListener('click', () => triggerSplash(12));
-      splashHeaderBtn.addEventListener('click', () => triggerSplash(9));
-      timeCard.addEventListener('click', () => triggerSplash(10));
+      // Gentle Ripple Buttons
+      rippleBtn.addEventListener('click', () => createSoftRipple(0.35 + Math.random() * 0.3, 1.0));
+      gentleHeaderBtn.addEventListener('click', () => createSoftRipple(0.5, 0.8));
 
-      // Theme Pills
+      // Tap / Click anywhere on Time Card creates a soft ripple at that exact X position
+      timeCard.addEventListener('click', (e) => {
+        const rect = timeCard.getBoundingClientRect();
+        const normX = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
+        createSoftRipple(normX, 1.1);
+      });
+
+      // Wave Style Pills
       themePills.forEach((pill) => {
         pill.addEventListener('click', () => {
           const selected = pill.getAttribute('data-theme');
           if (THEMES[selected]) {
             currentTheme = THEMES[selected];
-            triggerSplash(6);
+            updateCardBadge();
+            createSoftRipple(0.5, 0.7);
 
-            // Update pill active styles
             themePills.forEach((btn) => {
               btn.className =
                 'theme-pill py-2 px-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-emerald-50/70 text-emerald-800 border-emerald-200/70 hover:bg-emerald-100/70';
