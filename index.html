@@ -298,29 +298,36 @@
         <!-- Slider 2: Left / Right Tilt (-45° to +45°) -->
         <div class="flex flex-col gap-2">
           <div class="flex items-center justify-between">
-            <label for="tiltSlider" class="text-sm font-bold text-emerald-950">Left / Right Tilt</label>
+            <label for="tiltSlider" class="text-sm font-bold text-emerald-950">Tilt Left / Right (Wall Impact)</label>
             <div class="flex items-center gap-1.5">
+              <button
+                id="sloshLeftBtn"
+                type="button"
+                class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 px-2 py-1 rounded-lg transition active:scale-95"
+              >
+                &larr; Slosh Left
+              </button>
+              <button
+                id="sloshRightBtn"
+                type="button"
+                class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 px-2 py-1 rounded-lg transition active:scale-95"
+              >
+                Slosh Right &rarr;
+              </button>
               <button
                 id="resetTiltBtn"
                 type="button"
-                class="text-[11px] font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition active:scale-95"
+                class="text-[11px] font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg transition active:scale-95"
               >
                 Center
-              </button>
-              <button
-                id="rippleBtn"
-                type="button"
-                class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 px-2.5 py-1 rounded-lg transition active:scale-95"
-              >
-                Scatter Fish
               </button>
             </div>
           </div>
           <input id="tiltSlider" type="range" min="-45" max="45" value="0" />
           <div class="flex justify-between text-[10px] font-medium text-slate-400 px-0.5">
-            <span>-45&deg; Left</span>
+            <span>-45&deg; Left Wall</span>
             <span>0&deg; Flat</span>
-            <span>+45&deg; Right</span>
+            <span>+45&deg; Right Wall</span>
           </div>
         </div>
 
@@ -364,14 +371,14 @@
           </button>
           <button
             type="button"
-            data-theme="lagoon"
+            data-theme="river"
             class="theme-pill py-2 px-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-emerald-50/70 text-emerald-800 border-emerald-200/70 hover:bg-emerald-100/70"
           >
-            Deep Lagoon
+            Deep River
           </button>
         </div>
         <p class="text-[11px] text-slate-500 text-center pt-0.5">
-          Tip: Tap or click anywhere on the green Time Card to create expanding water ripples and watch the fish dart away.
+          Tip: Tilt or press Slosh Left/Right to crash waves into the card walls, or tap water to scatter the fish.
         </p>
       </div>
     </section>
@@ -413,53 +420,56 @@
       setInterval(updateClock, 1000);
 
       // ======================================================
-      // 2. ULTRA-SOFT 48-NODE SPRING FLUID + ARTICULATED FISH
+      // 2. 64-NODE RIVER WALL-COLLISION FLUID + REALISTIC FISH
       // ======================================================
       const canvas = document.getElementById('waterCanvas');
       const ctx = canvas.getContext('2d');
       const timeCard = document.getElementById('timeCard');
 
-      // 3 Silky Water Themes (zero hard strokes, translucent gradients + mist glow)
+      // 3 Crystal-Clear Silky Water Themes (Zero oval blobs, soft translucent depth)
       const THEMES = {
         glass: {
           name: 'Glass',
-          backTop: 'rgba(209, 250, 229, 0.14)',
-          backBot: 'rgba(110, 231, 183, 0.05)',
-          frontTop: 'rgba(255, 255, 255, 0.28)',
-          frontMid: 'rgba(167, 243, 208, 0.18)',
-          frontBot: 'rgba(16, 185, 129, 0.09)',
-          glow: 'rgba(236, 253, 245, 0.38)',
-          caustic: 'rgba(255, 255, 255, 0.07)',
-          bubble: 'rgba(255, 255, 255, 0.34)',
+          backTop: 'rgba(209, 250, 229, 0.13)',
+          backBot: 'rgba(110, 231, 183, 0.04)',
+          frontTop: 'rgba(255, 255, 255, 0.24)',
+          frontMid: 'rgba(167, 243, 208, 0.15)',
+          frontBot: 'rgba(16, 185, 129, 0.08)',
+          meniscus: 'rgba(236, 253, 245, 0.42)',
+          glow: 'rgba(236, 253, 245, 0.34)',
+          spray: 'rgba(240, 253, 250, 0.78)',
+          mist: 'rgba(236, 253, 245, 0.28)',
         },
         mint: {
           name: 'Mint',
-          backTop: 'rgba(153, 246, 228, 0.18)',
-          backBot: 'rgba(45, 212, 191, 0.06)',
-          frontTop: 'rgba(207, 250, 254, 0.34)',
-          frontMid: 'rgba(94, 234, 212, 0.24)',
-          frontBot: 'rgba(13, 148, 136, 0.14)',
-          glow: 'rgba(165, 243, 252, 0.45)',
-          caustic: 'rgba(207, 250, 254, 0.09)',
-          bubble: 'rgba(207, 250, 254, 0.38)',
+          backTop: 'rgba(153, 246, 228, 0.17)',
+          backBot: 'rgba(45, 212, 191, 0.05)',
+          frontTop: 'rgba(207, 250, 254, 0.30)',
+          frontMid: 'rgba(94, 234, 212, 0.21)',
+          frontBot: 'rgba(13, 148, 136, 0.13)',
+          meniscus: 'rgba(207, 250, 254, 0.50)',
+          glow: 'rgba(165, 243, 252, 0.40)',
+          spray: 'rgba(207, 250, 254, 0.82)',
+          mist: 'rgba(207, 250, 254, 0.32)',
         },
-        lagoon: {
-          name: 'Lagoon',
-          backTop: 'rgba(6, 78, 59, 0.24)',
-          backBot: 'rgba(2, 44, 34, 0.14)',
-          frontTop: 'rgba(167, 243, 208, 0.25)',
-          frontMid: 'rgba(6, 95, 70, 0.34)',
-          frontBot: 'rgba(2, 44, 34, 0.44)',
-          glow: 'rgba(110, 231, 183, 0.32)',
-          caustic: 'rgba(110, 231, 183, 0.06)',
-          bubble: 'rgba(167, 243, 208, 0.30)',
+        river: {
+          name: 'Deep River',
+          backTop: 'rgba(6, 78, 59, 0.22)',
+          backBot: 'rgba(2, 44, 34, 0.12)',
+          frontTop: 'rgba(167, 243, 208, 0.24)',
+          frontMid: 'rgba(6, 95, 70, 0.30)',
+          frontBot: 'rgba(2, 44, 34, 0.42)',
+          meniscus: 'rgba(167, 243, 208, 0.38)',
+          glow: 'rgba(110, 231, 183, 0.30)',
+          spray: 'rgba(209, 250, 229, 0.72)',
+          mist: 'rgba(167, 243, 208, 0.24)',
         },
       };
 
       let currentTheme = THEMES.glass;
 
-      // 48-Node 1D Spring-Wave Surface
-      const NODE_COUNT = 48;
+      // 64-Node Coupled Shallow-Water / Spring-Wave Height Field
+      const NODE_COUNT = 64;
       const nodes = Array.from({ length: NODE_COUNT }, () => ({ y: 0, vy: 0 }));
 
       // Fluid & Sensor State
@@ -474,88 +484,153 @@
         smoothTiltDeg: 0,
         prevSmoothTilt: 0,
 
+        // Wall impact surge & mist trackers (0 = left wall, 1 = right wall)
+        leftWallSurge: 0,
+        rightWallSurge: 0,
+        leftWallCooldown: 0,
+        rightWallCooldown: 0,
+
         time: 0,
       };
 
       // Map pitch angle (0°..85°) to dynamic water level (65%..28%)
       function computeTargetLevelFromPitch(pitch) {
         const clamped = Math.max(0, Math.min(85, pitch));
-        // Smoothly map 0°..20° -> high (~65%), 45°..85° -> low (~28%)
         const t = Math.max(0, Math.min(1, (clamped - 10) / 65));
-        const eased = t * t * (3 - 2 * t); // smoothstep
+        const eased = t * t * (3 - 2 * t);
         return 0.65 - eased * (0.65 - 0.28);
       }
 
-      // Underwater expanding concentric tap ripples
-      const tapRipples = [];
+      // Micro-splash circular droplets (strictly 1px - 2.5px circular dots, never ovals)
+      const droplets = [];
+      const MAX_DROPLETS = 42;
 
-      // Ambient + flee air bubbles
-      const bubbles = [];
-      const MAX_BUBBLES = 36;
+      function spawnWallSplash(side, impactIntensity, surfaceY) {
+        const count = Math.min(10, Math.max(3, Math.round(impactIntensity * 3.2)));
+        const wallX = side === 'left' ? 3 : canvasW - 3;
+        const dirX = side === 'left' ? 1 : -1;
 
-      function spawnBubble(x, y, r, speedY) {
-        if (bubbles.length >= MAX_BUBBLES) bubbles.shift();
-        bubbles.push({
-          x,
-          y,
-          r: r || (1.0 + Math.random() * 1.8),
-          speedY: speedY || (0.25 + Math.random() * 0.45),
-          phase: Math.random() * Math.PI * 2,
-          alpha: 0.85,
-        });
+        for (let i = 0; i < count; i++) {
+          if (droplets.length >= MAX_DROPLETS) droplets.shift();
+          droplets.push({
+            x: wallX + dirX * (Math.random() * 4),
+            y: surfaceY - Math.random() * 5,
+            vx: dirX * (0.6 + Math.random() * (1.8 + impactIntensity * 0.4)),
+            vy: -(1.6 + Math.random() * (2.2 + impactIntensity * 0.65)),
+            r: 0.9 + Math.random() * 1.4, // 0.9px to 2.3px crisp circular pinpoint
+            alpha: 0.65 + Math.random() * 0.3,
+          });
+        }
+      }
+
+      // Trigger a strong lateral river-slosh impulse toward 'left' or 'right' wall
+      function triggerWallSlosh(direction) {
+        const isLeft = direction === 'left';
+        const strength = 5.4 - state.softness * 1.6;
+        // Inject a traveling wave momentum across the 64 nodes toward the target wall
+        for (let i = 0; i < NODE_COUNT; i++) {
+          const norm = i / (NODE_COUNT - 1); // 0 at left, 1 at right
+          const bias = isLeft ? (1 - norm) : norm;
+          nodes[i].vy -= (bias * 2 - 1) * strength * 0.55;
+        }
+        // Temporarily nudge tilt slightly for realistic slosh follow-through
+        const nudge = isLeft ? -14 : 14;
+        state.smoothTiltDeg += nudge * 0.28;
       }
 
       // ======================================================
-      // 3. REALISTIC ARTICULATED FISH ENGINE (7-SEGMENT SPINE)
+      // 3. HYPER-REALISTIC 11-SEGMENT ARTICULATED FISH ENGINE
       // ======================================================
-      const FISH_PALETTES = [
-        // 1. Classic Koi (Orange-White with subtle crimson patches)
+      const FISH_SPECIES = [
+        // 1. Kohaku Koi (Pearl white with organic vermilion-red dorsal patches)
         {
-          bodyMain: '#f97316',
-          bodyBelly: '#fff7ed',
-          spot: '#dc2626',
-          fin: 'rgba(255, 237, 213, 0.65)',
-          size: 1.0,
+          name: 'Kohaku Koi',
+          baseTop: '#fffbf7',
+          baseMid: '#f8fafc',
+          baseBelly: '#e2e8f0',
+          patchColor: '#ea3824',
+          patchColor2: '#f97316',
+          finColor: 'rgba(255, 250, 245, 0.58)',
+          finRay: 'rgba(255, 224, 200, 0.45)',
+          gillColor: 'rgba(180, 83, 9, 0.28)',
+          size: 1.05,
+          patches: [
+            { seg: 1.4, r: 3.1, off: 0.3 },
+            { seg: 3.8, r: 3.5, off: -0.4 },
+            { seg: 6.4, r: 2.3, off: 0.2 },
+          ],
         },
-        // 2. Golden Amber Koi
+        // 2. Golden Yamabuki Koi (Warm metallic gold)
         {
-          bodyMain: '#f59e0b',
-          bodyBelly: '#fef3c7',
-          spot: '#ea580c',
-          fin: 'rgba(254, 243, 199, 0.62)',
+          name: 'Yamabuki Koi',
+          baseTop: '#f59e0b',
+          baseMid: '#fcd34d',
+          baseBelly: '#fef9c3',
+          patchColor: '#d97706',
+          patchColor2: '#fbbf24',
+          finColor: 'rgba(254, 243, 199, 0.56)',
+          finRay: 'rgba(245, 158, 11, 0.42)',
+          gillColor: 'rgba(146, 64, 14, 0.28)',
+          size: 0.94,
+          patches: [
+            { seg: 2.2, r: 2.6, off: 0 },
+            { seg: 5.0, r: 2.1, off: 0 },
+          ],
+        },
+        // 3. Translucent Silver-Teal Carp
+        {
+          name: 'Silver-Teal Carp',
+          baseTop: '#5eead4',
+          baseMid: '#ccfbf1',
+          baseBelly: '#f0fdfa',
+          patchColor: '#0d9488',
+          patchColor2: '#2dd4bf',
+          finColor: 'rgba(204, 251, 241, 0.48)',
+          finRay: 'rgba(94, 234, 212, 0.42)',
+          gillColor: 'rgba(15, 118, 110, 0.30)',
           size: 0.88,
+          patches: [
+            { seg: 2.6, r: 2.2, off: 0 },
+          ],
         },
-        // 3. Shimmering Silver-Teal Fish
+        // 4. Showa / Calico Koi (Warm orange-coral with pearl & crimson accents)
         {
-          bodyMain: '#99f6e4',
-          bodyBelly: '#f0fdfa',
-          spot: '#14b8a6',
-          fin: 'rgba(204, 251, 241, 0.58)',
-          size: 0.82,
+          name: 'Calico Koi',
+          baseTop: '#fb923c',
+          baseMid: '#ffedd5',
+          baseBelly: '#ffffff',
+          patchColor: '#e11d48',
+          patchColor2: '#f97316',
+          finColor: 'rgba(255, 247, 237, 0.56)',
+          finRay: 'rgba(251, 146, 60, 0.42)',
+          gillColor: 'rgba(154, 52, 18, 0.25)',
+          size: 0.84,
+          patches: [
+            { seg: 1.8, r: 2.7, off: -0.3 },
+            { seg: 4.8, r: 2.4, off: 0.3 },
+          ],
         },
-        // 4. Calico Pearl-Orange Koi
+        // 5. Sleek Golden Shimmer Carp
         {
-          bodyMain: '#fb923c',
-          bodyBelly: '#ffffff',
-          spot: '#f43f5e',
-          fin: 'rgba(255, 255, 255, 0.62)',
-          size: 0.78,
-        },
-        // 5. Small Golden Shimmer Minnow
-        {
-          bodyMain: '#fcd34d',
-          bodyBelly: '#fefce8',
-          spot: '#f59e0b',
-          fin: 'rgba(254, 249, 195, 0.58)',
-          size: 0.70,
+          name: 'Golden Carp',
+          baseTop: '#fbbf24',
+          baseMid: '#fef08a',
+          baseBelly: '#fefce8',
+          patchColor: '#f59e0b',
+          patchColor2: '#fde047',
+          finColor: 'rgba(254, 249, 195, 0.52)',
+          finRay: 'rgba(234, 179, 8, 0.38)',
+          gillColor: 'rgba(161, 98, 7, 0.24)',
+          size: 0.74,
+          patches: [],
         },
       ];
 
       const fishes = [];
 
-      function createFish(palette, startX, startY) {
-        const segCount = 7;
-        const segLen = 4.2 * palette.size;
+      function createFish(species, startX, startY) {
+        const segCount = 11; // 11-segment articulated spine for silky S-curve swimming
+        const segLen = 2.75 * species.size;
         const angle = Math.random() * Math.PI * 2;
         const spine = [];
         for (let i = 0; i < segCount; i++) {
@@ -565,16 +640,16 @@
           });
         }
         return {
-          palette,
+          species,
           x: startX,
           y: startY,
           angle,
           targetAngle: angle,
-          baseSpeed: (0.42 + Math.random() * 0.25) * palette.size,
-          speed: 0.45,
-          panic: 0,            // 0 = calm, 1 = startled flee
+          baseSpeed: (0.40 + Math.random() * 0.22) * species.size,
+          speed: 0.42,
+          panic: 0,
           swimPhase: Math.random() * Math.PI * 2,
-          turnTimer: 1 + Math.random() * 2.5,
+          turnTimer: 1.2 + Math.random() * 2.5,
           segLen,
           spine,
         };
@@ -594,13 +669,10 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         if (fishes.length === 0 && canvasW > 0) {
-          for (let i = 0; i < FISH_PALETTES.length; i++) {
-            const fx = 50 + (canvasW - 100) * ((i + 0.5) / FISH_PALETTES.length);
+          for (let i = 0; i < FISH_SPECIES.length; i++) {
+            const fx = 48 + (canvasW - 96) * ((i + 0.5) / FISH_SPECIES.length);
             const fy = canvasH * 0.78 + (Math.random() - 0.5) * 24;
-            fishes.push(createFish(FISH_PALETTES[i], fx, fy));
-          }
-          for (let i = 0; i < 10; i++) {
-            spawnBubble(Math.random() * canvasW, canvasH - Math.random() * 60);
+            fishes.push(createFish(FISH_SPECIES[i], fx, fy));
           }
         }
       }
@@ -608,11 +680,11 @@
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
-      // Create a soft surface ripple at normalized X (0..1)
+      // Create a smooth propagating surface wave ripple at normalized X (0..1)
       function createSoftRipple(normX = 0.5, strength = 1.0) {
         const centerIdx = Math.round(normX * (NODE_COUNT - 1));
-        const radius = 6;
-        const amp = (4.8 - state.softness * 2.2) * strength;
+        const radius = 7;
+        const amp = (5.2 - state.softness * 2.2) * strength;
 
         for (let i = -radius; i <= radius; i++) {
           const idx = centerIdx + i;
@@ -623,45 +695,23 @@
         }
       }
 
-      // Startle all fish away from tap point (px, py)
+      // Tap / Click anywhere on water: smooth surface ripple + instant fish panic flee
       function triggerWaterTap(px, py) {
-        const normX = Math.max(0.05, Math.min(0.95, px / canvasW));
-        createSoftRipple(normX, 1.15);
+        const normX = Math.max(0.04, Math.min(0.96, px / canvasW));
+        createSoftRipple(normX, 1.25);
 
-        // Add expanding underwater concentric ring
-        tapRipples.push({
-          x: px,
-          y: Math.max(py, canvasH * (1 - state.waterLevel) + 6),
-          r: 4,
-          maxR: 54,
-          alpha: 0.65,
-        });
-
-        // Spawn a cluster of tiny air bubbles
-        for (let i = 0; i < 6; i++) {
-          spawnBubble(
-            px + (Math.random() - 0.5) * 26,
-            Math.max(py, canvasH * (1 - state.waterLevel) + 12) + Math.random() * 14,
-            1.2 + Math.random() * 1.8,
-            0.55 + Math.random() * 0.55
-          );
-        }
-
-        // Startle every fish to dart away from (px, py)
+        // Startle fish to flick tails and dart away from (px, py)
         for (let i = 0; i < fishes.length; i++) {
           const f = fishes[i];
           const dx = f.x - px;
           const dy = f.y - py;
           const dist = Math.hypot(dx, dy);
-          // Flee angle pointing directly away from tap + tiny random scatter
-          const awayAngle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.45;
+          const awayAngle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.42;
           f.targetAngle = awayAngle;
-          // Immediate sharp turn impulse
-          f.angle = lerpAngle(f.angle, awayAngle, 0.55);
-          // Closer fish panic slightly harder, all fish flee
-          f.panic = Math.min(1.0, Math.max(f.panic, dist < 130 ? 1.0 : 0.78));
-          f.speed = f.baseSpeed * (3.6 + f.panic * 1.4);
-          f.turnTimer = 1.4 + Math.random() * 0.8;
+          f.angle = lerpAngle(f.angle, awayAngle, 0.58);
+          f.panic = Math.min(1.0, Math.max(f.panic, dist < 140 ? 1.0 : 0.75));
+          f.speed = f.baseSpeed * (3.8 + f.panic * 1.5);
+          f.turnTimer = 1.5 + Math.random() * 0.9;
         }
       }
 
@@ -670,39 +720,40 @@
         return a + diff * t;
       }
 
-      // Helper to get exact local water surface Y at any X
       function getSurfaceYAtX(x, frontPts) {
         const idx = Math.max(0, Math.min(NODE_COUNT - 1, Math.round((x / canvasW) * (NODE_COUNT - 1))));
         return frontPts[idx].y;
       }
 
-      // Update 1D spring-wave fluid physics (delta-time normalized to 60fps)
-      function stepFluidPhysics(dtFactor) {
+      // ======================================================
+      // 4. SHALLOW-WATER WALL-COLLISION PHYSICS (LEFT & RIGHT)
+      // ======================================================
+      function stepFluidPhysics(dtSec, dtFactor) {
         // 1. Dynamic pitch-based water level
         if (state.dynamicLevelEnabled) {
           state.targetLevel = computeTargetLevelFromPitch(state.pitchDeg);
         }
-        state.waterLevel += (state.targetLevel - state.waterLevel) * Math.min(1, 0.045 * dtFactor);
+        state.waterLevel += (state.targetLevel - state.waterLevel) * Math.min(1, 0.048 * dtFactor);
 
-        // 2. Heavy low-pass filter on tilt angle
-        const tiltLerp = Math.min(1, (0.065 - state.softness * 0.032) * dtFactor);
+        // 2. Smooth tilt response
+        const tiltLerp = Math.min(1, (0.075 - state.softness * 0.032) * dtFactor);
         state.prevSmoothTilt = state.smoothTiltDeg;
         state.smoothTiltDeg += (state.targetTiltDeg - state.smoothTiltDeg) * tiltLerp;
 
-        // 3. Gentle slosh inertia
+        // 3. Lateral acceleration drives river-like slosh momentum toward walls
         const tiltDelta = state.smoothTiltDeg - state.prevSmoothTilt;
-        if (Math.abs(tiltDelta) > 0.005) {
-          const sloshForce = tiltDelta * (0.35 - state.softness * 0.14);
+        if (Math.abs(tiltDelta) > 0.004) {
+          const sloshForce = tiltDelta * (0.48 - state.softness * 0.16);
           for (let i = 0; i < NODE_COUNT; i++) {
-            const normalizedPos = (i / (NODE_COUNT - 1)) * 2 - 1;
+            const normalizedPos = (i / (NODE_COUNT - 1)) * 2 - 1; // -1 left, +1 right
             nodes[i].vy -= normalizedPos * sloshForce;
           }
         }
 
-        // 4. Soft spring-damper integration
-        const tension = 0.018 - state.softness * 0.008;
-        const damping = Math.pow(0.945 + state.softness * 0.02, dtFactor);
-        const spread = 0.18;
+        // 4. 1D Coupled Wave Equation with Reflective Vertical Wall Boundaries
+        const tension = 0.022 - state.softness * 0.009;
+        const damping = Math.pow(0.955 + state.softness * 0.015, dtFactor);
+        const spread = 0.24;
 
         for (let i = 0; i < NODE_COUNT; i++) {
           const n = nodes[i];
@@ -711,85 +762,130 @@
           n.y += n.vy * dtFactor;
         }
 
-        for (let pass = 0; pass < 2; pass++) {
+        // Propagate wave across neighbors with Neumann reflective boundary conditions at walls
+        for (let pass = 0; pass < 3; pass++) {
           for (let i = 0; i < NODE_COUNT; i++) {
-            if (i > 0) nodes[i - 1].vy += spread * (nodes[i].y - nodes[i - 1].y) * dtFactor;
-            if (i < NODE_COUNT - 1) nodes[i + 1].vy += spread * (nodes[i].y - nodes[i + 1].y) * dtFactor;
+            if (i > 0) {
+              nodes[i - 1].vy += spread * (nodes[i].y - nodes[i - 1].y) * dtFactor;
+            }
+            if (i < NODE_COUNT - 1) {
+              nodes[i + 1].vy += spread * (nodes[i].y - nodes[i + 1].y) * dtFactor;
+            }
+          }
+          // Reflective wall bounce: wave energy hitting index 0 or NODE_COUNT-1 reflects back inward
+          nodes[0].vy += spread * (nodes[1].y - nodes[0].y) * 1.15 * dtFactor;
+          nodes[NODE_COUNT - 1].vy += spread * (nodes[NODE_COUNT - 2].y - nodes[NODE_COUNT - 1].y) * 1.15 * dtFactor;
+        }
+
+        // 5. Detect River Wave Impact at Left Wall (x = 0) & Right Wall (x = canvasW)
+        state.leftWallCooldown = Math.max(0, state.leftWallCooldown - dtSec);
+        state.rightWallCooldown = Math.max(0, state.rightWallCooldown - dtSec);
+
+        const baseY = canvasH * (1 - state.waterLevel);
+        const tiltRad = (-state.smoothTiltDeg * Math.PI) / 180;
+        const tiltSlope = Math.tan(tiltRad) * 0.80;
+
+        // Left wall upward surge velocity (negative vy = climbing up wall)
+        const leftImpact = -nodes[0].vy;
+        if (leftImpact > 1.35 && state.leftWallCooldown <= 0) {
+          const intensity = Math.min(3.0, leftImpact * 0.7);
+          state.leftWallSurge = Math.min(1.0, state.leftWallSurge + intensity * 0.35);
+          const leftSurfY = baseY - 0.5 * canvasW * tiltSlope + nodes[0].y;
+          spawnWallSplash('left', intensity, leftSurfY);
+          // Backwash reflection kick
+          nodes[1].vy += leftImpact * 0.22;
+          state.leftWallCooldown = 0.22;
+        }
+
+        // Right wall upward surge velocity
+        const rightImpact = -nodes[NODE_COUNT - 1].vy;
+        if (rightImpact > 1.35 && state.rightWallCooldown <= 0) {
+          const intensity = Math.min(3.0, rightImpact * 0.7);
+          state.rightWallSurge = Math.min(1.0, state.rightWallSurge + intensity * 0.35);
+          const rightSurfY = baseY + 0.5 * canvasW * tiltSlope + nodes[NODE_COUNT - 1].y;
+          spawnWallSplash('right', intensity, rightSurfY);
+          // Backwash reflection kick
+          nodes[NODE_COUNT - 2].vy += rightImpact * 0.22;
+          state.rightWallCooldown = 0.22;
+        }
+
+        // Decay wall mist surge smoothly
+        state.leftWallSurge *= Math.pow(0.91, dtFactor);
+        state.rightWallSurge *= Math.pow(0.91, dtFactor);
+
+        // Update micro-splash droplets under gravity
+        for (let i = droplets.length - 1; i >= 0; i--) {
+          const d = droplets[i];
+          d.x += d.vx * dtFactor;
+          d.y += d.vy * dtFactor;
+          d.vy += 0.14 * dtFactor; // gravity
+          d.alpha -= 0.018 * dtFactor;
+          if (d.alpha <= 0.02 || d.y > canvasH) {
+            droplets.splice(i, 1);
           }
         }
 
-        state.time += (0.022 - state.softness * 0.006) * dtFactor;
+        state.time += (0.024 - state.softness * 0.006) * dtFactor;
       }
 
-      // Update articulated fish swimming & flee physics
+      // ======================================================
+      // 5. ARTICULATED FISH SWIMMING & RENDERING
+      // ======================================================
       function stepFishPhysics(dtSec, dtFactor, frontPts) {
-        const marginX = 24;
+        const marginX = 28;
         const marginBottom = 14;
 
         for (let i = 0; i < fishes.length; i++) {
           const f = fishes[i];
 
-          // Smoothly decay panic over ~1.5–2 seconds
           if (f.panic > 0) {
-            f.panic = Math.max(0, f.panic - dtSec * 0.58);
-            // Leave tiny bubble trail while darting away
-            if (f.panic > 0.35 && Math.random() < 0.22 * dtFactor) {
-              const tail = f.spine[f.spine.length - 1];
-              spawnBubble(tail.x, tail.y, 0.9 + Math.random() * 1.1, 0.35 + Math.random() * 0.35);
-            }
+            f.panic = Math.max(0, f.panic - dtSec * 0.55);
           }
 
-          // Target speed based on panic
-          const desiredSpeed = f.baseSpeed * (1 + f.panic * 3.2);
+          const desiredSpeed = f.baseSpeed * (1 + f.panic * 3.4);
           f.speed += (desiredSpeed - f.speed) * Math.min(1, 0.08 * dtFactor);
 
-          // Gentle wandering when calm
           f.turnTimer -= dtSec;
           if (f.turnTimer <= 0 && f.panic < 0.2) {
-            f.targetAngle = f.angle + (Math.random() - 0.5) * 1.1;
+            f.targetAngle = f.angle + (Math.random() - 0.5) * 1.15;
             f.turnTimer = 1.6 + Math.random() * 2.6;
           }
 
-          // Local water surface Y at fish's X
           const surfaceY = getSurfaceYAtX(f.x, frontPts);
-          const safeTopY = surfaceY + 15 * f.palette.size;
+          const safeTopY = surfaceY + 16 * f.species.size;
           const safeBotY = canvasH - marginBottom;
 
-          // Keep fish gracefully steering away from walls & surface
+          // Smooth wall & surface avoidance steering
           let steerX = Math.cos(f.targetAngle);
           let steerY = Math.sin(f.targetAngle);
 
-          if (f.x < marginX) steerX += 0.85;
-          else if (f.x > canvasW - marginX) steerX -= 0.85;
+          if (f.x < marginX) steerX += 0.95;
+          else if (f.x > canvasW - marginX) steerX -= 0.95;
 
-          if (f.y < safeTopY + 8) steerY += 1.1;
+          if (f.y < safeTopY + 8) steerY += 1.15;
           else if (f.y > safeBotY - 8) steerY -= 0.9;
 
           f.targetAngle = Math.atan2(steerY, steerX);
 
-          // Smooth turn rate (faster when panicked)
-          const turnRate = (0.045 + f.panic * 0.14) * dtFactor;
+          const turnRate = (0.048 + f.panic * 0.15) * dtFactor;
           f.angle = lerpAngle(f.angle, f.targetAngle, Math.min(1, turnRate));
 
-          // Advance tail-swish phase faster when swimming fast
-          f.swimPhase += (0.11 + f.speed * 0.18) * dtFactor;
+          // Tail-beat frequency increases naturally when accelerating or fleeing
+          f.swimPhase += (0.12 + f.speed * 0.21) * dtFactor;
 
-          // Move head forward with subtle natural body sway
-          const sway = Math.sin(f.swimPhase) * (0.045 + f.panic * 0.04);
-          f.x += Math.cos(f.angle + sway) * f.speed * dtFactor;
-          f.y += Math.sin(f.angle + sway) * f.speed * dtFactor;
+          const headSway = Math.sin(f.swimPhase) * (0.04 + f.panic * 0.04);
+          f.x += Math.cos(f.angle + headSway) * f.speed * dtFactor;
+          f.y += Math.sin(f.angle + headSway) * f.speed * dtFactor;
 
-          // Hard safety clamp so fish ALWAYS remain submerged inside water
+          // Keep fish strictly submerged inside the water volume
           const currentSurfY = getSurfaceYAtX(f.x, frontPts);
-          const minY = Math.min(canvasH - 10, currentSurfY + 12 * f.palette.size);
-          if (f.y < minY) {
-            f.y += (minY - f.y) * Math.min(1, 0.25 * dtFactor);
-          }
+          const minY = Math.min(canvasH - 10, currentSurfY + 13 * f.species.size);
+          if (f.y < minY) f.y += (minY - f.y) * Math.min(1, 0.28 * dtFactor);
           if (f.y > canvasH - 8) f.y = canvasH - 8;
-          if (f.x < 10) f.x = 10;
-          if (f.x > canvasW - 10) f.x = canvasW - 10;
+          if (f.x < 12) f.x = 12;
+          if (f.x > canvasW - 12) f.x = canvasW - 12;
 
-          // Update 7-segment articulated spine kinematics (follow-the-leader chain)
+          // 11-segment articulated spine follow-the-leader + traveling sinusoidal undulation
           f.spine[0].x = f.x;
           f.spine[0].y = f.y;
 
@@ -800,9 +896,9 @@
             const dy = curr.y - prev.y;
             let segAngle = Math.atan2(dy, dx);
 
-            // Add organic sinusoidal tail-whip wave along the spine
-            const waveAmp = (s / f.spine.length) * (0.07 + f.panic * 0.07);
-            segAngle += Math.sin(f.swimPhase - s * 0.72) * waveAmp;
+            const ratio = s / (f.spine.length - 1);
+            const waveAmp = ratio * ratio * (0.095 + f.panic * 0.085);
+            segAngle += Math.sin(f.swimPhase - s * 0.55) * waveAmp;
 
             curr.x = prev.x + Math.cos(segAngle) * f.segLen;
             curr.y = prev.y + Math.sin(segAngle) * f.segLen;
@@ -810,23 +906,46 @@
         }
       }
 
-      // Draw a single realistic articulated fish
+      // Helper to trace smooth quadratic Bezier fish silhouette
+      function traceFishBody(noseX, noseY, leftPts, rightPts) {
+        ctx.beginPath();
+        ctx.moveTo(noseX, noseY);
+
+        for (let i = 0; i < leftPts.length - 1; i++) {
+          const xc = (leftPts[i].x + leftPts[i + 1].x) * 0.5;
+          const yc = (leftPts[i].y + leftPts[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(leftPts[i].x, leftPts[i].y, xc, yc);
+        }
+        const lastL = leftPts[leftPts.length - 1];
+        const lastR = rightPts[rightPts.length - 1];
+        ctx.lineTo(lastL.x, lastL.y);
+        ctx.lineTo(lastR.x, lastR.y);
+
+        for (let i = rightPts.length - 1; i > 0; i--) {
+          const xc = (rightPts[i].x + rightPts[i - 1].x) * 0.5;
+          const yc = (rightPts[i].y + rightPts[i - 1].y) * 0.5;
+          ctx.quadraticCurveTo(rightPts[i].x, rightPts[i].y, xc, yc);
+        }
+        ctx.quadraticCurveTo(rightPts[0].x, rightPts[0].y, noseX, noseY);
+        ctx.closePath();
+      }
+
+      // Draw a hyper-realistic 11-segment articulated fish
       function drawFish(f) {
         const sp = f.spine;
-        const sc = f.palette.size;
-        // Width profile along the 7 spine segments (head -> widest chest -> tapered tail)
-        const widths = [3.2, 4.6, 4.2, 3.2, 2.2, 1.3, 0.7];
+        const sc = f.species.size;
+        // Anatomical width profile across 11 segments:
+        // snout -> head -> widest gill/chest -> sleek mid-body -> tapered tail peduncle
+        const widths = [2.4, 3.8, 4.5, 4.4, 3.9, 3.3, 2.6, 2.0, 1.4, 0.95, 0.65];
 
         const leftPts = [];
         const rightPts = [];
 
         for (let i = 0; i < sp.length; i++) {
-          let ang;
-          if (i === 0) {
-            ang = Math.atan2(sp[0].y - sp[1].y, sp[0].x - sp[1].x);
-          } else {
-            ang = Math.atan2(sp[i - 1].y - sp[i].y, sp[i - 1].x - sp[i].x);
-          }
+          const ang =
+            i === 0
+              ? Math.atan2(sp[0].y - sp[1].y, sp[0].x - sp[1].x)
+              : Math.atan2(sp[i - 1].y - sp[i].y, sp[i - 1].x - sp[i].x);
           const perp = ang + Math.PI / 2;
           const w = widths[i] * sc;
           leftPts.push({ x: sp[i].x + Math.cos(perp) * w, y: sp[i].y + Math.sin(perp) * w });
@@ -834,108 +953,172 @@
         }
 
         const headAng = Math.atan2(sp[0].y - sp[1].y, sp[0].x - sp[1].x);
-        const tailAng = Math.atan2(sp[sp.length - 1].y - sp[sp.length - 2].y, sp[sp.length - 1].x - sp[sp.length - 2].x);
+        const tailBase = sp[sp.length - 1];
+        const tailAng = Math.atan2(tailBase.y - sp[sp.length - 2].y, tailBase.x - sp[sp.length - 2].x);
+        const noseX = sp[0].x + Math.cos(headAng) * 3.4 * sc;
+        const noseY = sp[0].y + Math.sin(headAng) * 3.4 * sc;
 
         ctx.save();
 
-        // 1. Subtle soft underwater shadow beneath fish
+        // 1. Subtle soft depth shadow slightly offset beneath fish
         ctx.save();
-        ctx.translate(2, 5);
-        ctx.beginPath();
-        ctx.moveTo(sp[0].x + Math.cos(headAng) * 3 * sc, sp[0].y + Math.sin(headAng) * 3 * sc);
-        for (let i = 0; i < leftPts.length; i++) ctx.lineTo(leftPts[i].x, leftPts[i].y);
-        for (let i = rightPts.length - 1; i >= 0; i--) ctx.lineTo(rightPts[i].x, rightPts[i].y);
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(2, 44, 34, 0.16)';
+        ctx.translate(2.5, 6);
+        traceFishBody(noseX, noseY, leftPts, rightPts);
+        ctx.fillStyle = 'rgba(2, 44, 34, 0.14)';
         ctx.fill();
         ctx.restore();
 
-        // 2. Flowing translucent pectoral fins (attached near segment 1-2)
-        const finFlap = Math.sin(f.swimPhase * 0.9) * 0.25;
-        ctx.fillStyle = f.palette.fin;
+        // 2. Flowing translucent pectoral fins (near segment 2)
+        const pecFlap = Math.sin(f.swimPhase * 0.85) * 0.22;
         [-1, 1].forEach((side) => {
           ctx.save();
-          ctx.translate(sp[1].x, sp[1].y);
-          ctx.rotate(headAng + side * (1.05 + finFlap));
+          ctx.translate(sp[2].x, sp[2].y);
+          ctx.rotate(headAng + side * (1.12 + pecFlap));
+          ctx.fillStyle = f.species.finColor;
           ctx.beginPath();
-          ctx.ellipse(0, side * 4.5 * sc, 2.2 * sc, 5.2 * sc, side * 0.35, 0, Math.PI * 2);
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(3.2 * sc, side * 5.2 * sc, -1.5 * sc, side * 9.2 * sc);
+          ctx.quadraticCurveTo(-3.8 * sc, side * 5.0 * sc, -1.8 * sc, 0);
+          ctx.closePath();
+          ctx.fill();
+          // Delicate pectoral fin ray
+          ctx.strokeStyle = f.species.finRay;
+          ctx.lineWidth = 0.65 * sc;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-1.0 * sc, side * 7.2 * sc);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 3. Smaller pelvic fins (near segment 5)
+        const midAng = Math.atan2(sp[4].y - sp[5].y, sp[4].x - sp[5].x);
+        [-1, 1].forEach((side) => {
+          ctx.save();
+          ctx.translate(sp[5].x, sp[5].y);
+          ctx.rotate(midAng + side * 1.18);
+          ctx.fillStyle = f.species.finColor;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(1.5 * sc, side * 3.2 * sc, -1.5 * sc, side * 4.8 * sc);
+          ctx.quadraticCurveTo(-2.2 * sc, side * 2.2 * sc, -1.0 * sc, 0);
+          ctx.closePath();
           ctx.fill();
           ctx.restore();
         });
 
-        // 3. Forked translucent caudal (tail) fin
-        const tailBase = sp[sp.length - 1];
-        const tailSwish = Math.sin(f.swimPhase - 3.6) * (0.32 + f.panic * 0.22);
+        // 4. Forked flowing translucent caudal (tail) fin with delicate fin-ray lines
+        const tailSwish = Math.sin(f.swimPhase - 5.2) * (0.28 + f.panic * 0.24);
         ctx.save();
         ctx.translate(tailBase.x, tailBase.y);
         ctx.rotate(tailAng + tailSwish);
-        ctx.fillStyle = f.palette.fin;
+        ctx.fillStyle = f.species.finColor;
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(5.5 * sc, -4.8 * sc, 9.5 * sc, -5.2 * sc);
-        ctx.quadraticCurveTo(6.2 * sc, 0, 9.5 * sc, 5.2 * sc);
-        ctx.quadraticCurveTo(5.5 * sc, 4.8 * sc, 0, 0);
+        ctx.bezierCurveTo(4.2 * sc, -2.5 * sc, 8.0 * sc, -6.4 * sc, 11.2 * sc, -5.8 * sc);
+        ctx.quadraticCurveTo(6.8 * sc, 0, 11.2 * sc, 5.8 * sc);
+        ctx.bezierCurveTo(8.0 * sc, 6.4 * sc, 4.2 * sc, 2.5 * sc, 0, 0);
         ctx.closePath();
         ctx.fill();
+
+        // Delicate caudal fin-ray lines
+        ctx.strokeStyle = f.species.finRay;
+        ctx.lineWidth = 0.6 * sc;
+        [-3.6, -1.8, 0, 1.8, 3.6].forEach((rayY) => {
+          ctx.beginPath();
+          ctx.moveTo(0.8 * sc, 0);
+          ctx.lineTo((rayY === 0 ? 6.2 : 9.4) * sc, rayY * sc);
+          ctx.stroke();
+        });
         ctx.restore();
 
-        // 4. Smooth tapered fish body silhouette
-        const noseX = sp[0].x + Math.cos(headAng) * 3.8 * sc;
-        const noseY = sp[0].y + Math.sin(headAng) * 3.8 * sc;
-
-        ctx.beginPath();
-        ctx.moveTo(noseX, noseY);
-        for (let i = 0; i < leftPts.length; i++) {
-          ctx.lineTo(leftPts[i].x, leftPts[i].y);
-        }
-        for (let i = rightPts.length - 1; i >= 0; i--) {
-          ctx.lineTo(rightPts[i].x, rightPts[i].y);
-        }
-        ctx.closePath();
-
-        // Rich body gradient (head to tail)
+        // 5. Anatomically tapered smooth body with 3D dorsal-to-ventral shading
+        ctx.save();
+        traceFishBody(noseX, noseY, leftPts, rightPts);
         const bodyGrad = ctx.createLinearGradient(noseX, noseY, tailBase.x, tailBase.y);
-        bodyGrad.addColorStop(0, f.palette.bodyMain);
-        bodyGrad.addColorStop(0.55, f.palette.bodyBelly);
-        bodyGrad.addColorStop(1, f.palette.bodyMain);
+        bodyGrad.addColorStop(0, f.species.baseTop);
+        bodyGrad.addColorStop(0.45, f.species.baseMid);
+        bodyGrad.addColorStop(1, f.species.baseTop);
         ctx.fillStyle = bodyGrad;
         ctx.fill();
 
-        // 5. Subtle Koi markings / dorsal accent along spine
-        ctx.fillStyle = f.palette.spot;
-        ctx.globalAlpha = 0.72;
-        ctx.beginPath();
-        ctx.arc(sp[1].x, sp[1].y, 2.3 * sc, 0, Math.PI * 2);
-        ctx.arc(sp[3].x, sp[3].y, 1.7 * sc, 0, Math.PI * 2);
-        ctx.fill();
+        // Clip markings & gill curve cleanly inside the fish body
+        ctx.clip();
+
+        // Organic Koi / Carp dorsal patches
+        for (let p = 0; p < f.species.patches.length; p++) {
+          const pt = f.species.patches[p];
+          const idx = Math.min(sp.length - 2, Math.floor(pt.seg));
+          const frac = pt.seg - idx;
+          const px = sp[idx].x + (sp[idx + 1].x - sp[idx].x) * frac;
+          const py = sp[idx].y + (sp[idx + 1].y - sp[idx].y) * frac;
+          ctx.fillStyle = p % 2 === 0 ? f.species.patchColor : f.species.patchColor2;
+          ctx.globalAlpha = 0.85;
+          ctx.beginPath();
+          ctx.arc(px + pt.off * sc, py + pt.off * sc, pt.r * sc, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.globalAlpha = 1;
 
-        // 6. Delicate dorsal fin ridge
-        ctx.strokeStyle = f.palette.fin;
-        ctx.lineWidth = 1.4 * sc;
+        // Subtle 3D dorsal highlight ridge
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.lineWidth = 1.6 * sc;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(sp[1].x, sp[1].y);
-        ctx.quadraticCurveTo(sp[2].x, sp[2].y, sp[4].x, sp[4].y);
+        ctx.moveTo(sp[0].x, sp[0].y);
+        for (let i = 1; i < 7; i++) {
+          ctx.lineTo(sp[i].x, sp[i].y);
+        }
         ctx.stroke();
 
-        // 7. Tiny dark eyes on head
+        // Delicate gill cover curves
+        ctx.strokeStyle = f.species.gillColor;
+        ctx.lineWidth = 0.85 * sc;
+        const gillPerp = headAng + Math.PI / 2;
+        [-1, 1].forEach((side) => {
+          const gx = sp[1].x + Math.cos(gillPerp) * 2.5 * sc * side;
+          const gy = sp[1].y + Math.sin(gillPerp) * 2.5 * sc * side;
+          ctx.beginPath();
+          ctx.arc(gx, gy, 1.8 * sc, headAng + side * 0.4, headAng + side * 1.9, side < 0);
+          ctx.stroke();
+        });
+
+        ctx.restore(); // end body clip
+
+        // 6. Flowing translucent dorsal fin along spine segments 2 -> 7
+        ctx.strokeStyle = f.species.finColor;
+        ctx.lineWidth = 1.7 * sc;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(sp[2].x, sp[2].y);
+        for (let i = 3; i <= 7; i++) {
+          ctx.lineTo(sp[i].x, sp[i].y);
+        }
+        ctx.stroke();
+
+        // 7. Tiny glossy eyes with crisp white specular dots
         const eyePerp = headAng + Math.PI / 2;
-        const eyeFwd = 1.2 * sc;
-        const eyeSide = 2.1 * sc;
-        ctx.fillStyle = '#0f172a';
+        const eyeFwd = 0.9 * sc;
+        const eyeSide = 2.0 * sc;
         [-1, 1].forEach((side) => {
           const ex = sp[0].x + Math.cos(headAng) * eyeFwd + Math.cos(eyePerp) * eyeSide * side;
           const ey = sp[0].y + Math.sin(headAng) * eyeFwd + Math.sin(eyePerp) * eyeSide * side;
+          // Dark glossy iris
+          ctx.fillStyle = '#0f172a';
           ctx.beginPath();
           ctx.arc(ex, ey, 0.95 * sc, 0, Math.PI * 2);
+          ctx.fill();
+          // Tiny white specular glint
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ex + 0.28 * sc, ey - 0.28 * sc, 0.34 * sc, 0, Math.PI * 2);
           ctx.fill();
         });
 
         ctx.restore();
       }
 
-      // Compute smooth surface Y for a given layer
+      // Compute smooth surface Y for a given wave layer
       function getLayerPoints(baseY, tiltSlope, layerCfg) {
         const pts = [];
         const stepX = canvasW / (NODE_COUNT - 1);
@@ -956,7 +1139,7 @@
         return pts;
       }
 
-      // Build smooth Bezier liquid path
+      // Build smooth Bezier liquid volume path
       function traceSilkyPath(pts) {
         ctx.beginPath();
         ctx.moveTo(-4, canvasH + 10);
@@ -972,33 +1155,46 @@
         ctx.closePath();
       }
 
+      // Trace only the top surface curve for a delicate glowing meniscus
+      function traceSurfaceCurve(pts) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const xc = (pts[i].x + pts[i + 1].x) * 0.5;
+          const yc = (pts[i].y + pts[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last.x, last.y);
+      }
+
       // ======================================================
-      // 4. MAIN 60FPS RENDER LOOP (DELTA-TIME CLAMPED)
+      // 6. MAIN 60FPS RENDER LOOP
       // ======================================================
       let lastFrameTime = performance.now();
 
       function animate(now) {
         const rawDt = (now - lastFrameTime) / 1000;
         lastFrameTime = now;
-        const dtSec = Math.min(rawDt, 0.05); // clamp to prevent tab-switch jumps
+        const dtSec = Math.min(rawDt, 0.05);
         const dtFactor = dtSec * 60;
 
-        stepFluidPhysics(dtFactor);
+        stepFluidPhysics(dtSec, dtFactor);
         ctx.clearRect(0, 0, canvasW, canvasH);
 
         const baseY = canvasH * (1 - state.waterLevel);
         const tiltRad = (-state.smoothTiltDeg * Math.PI) / 180;
-        const tiltSlope = Math.tan(tiltRad) * 0.78;
+        const tiltSlope = Math.tan(tiltRad) * 0.80;
 
-        // 1. Back Soft Wave Layer
+        // 1. Back Soft Depth Wave Layer
         const backPts = getLayerPoints(baseY, tiltSlope, {
           yOffset: -5,
           tiltFactor: 0.88,
-          freq1: 0.14,
-          freq2: 0.08,
+          freq1: 0.12,
+          freq2: 0.07,
           speed: 0.78,
           phase: 2.1,
-          amp: 3.4,
+          amp: 3.0,
           springScale: 0.55,
         });
         ctx.save();
@@ -1010,96 +1206,94 @@
         ctx.fill();
         ctx.restore();
 
-        // 2. Front Main Liquid Layer
+        // 2. Front Main Crystal-Clear Liquid Layer
         const frontPts = getLayerPoints(baseY, tiltSlope, {
           yOffset: 2,
           tiltFactor: 1.0,
-          freq1: 0.19,
-          freq2: 0.11,
+          freq1: 0.16,
+          freq2: 0.09,
           speed: 1.05,
           phase: 0,
-          amp: 2.8,
+          amp: 2.5,
           springScale: 1.0,
         });
 
-        // Update fish physics using live front wave surface
         stepFishPhysics(dtSec, dtFactor, frontPts);
 
-        // Clip everything underwater strictly inside the dynamic front wave volume
+        // Clip fish strictly inside the dynamic front wave volume (NO oval caustics or blobs)
         ctx.save();
         traceSilkyPath(frontPts);
         ctx.clip();
 
-        // Subtle underwater caustic shimmer
-        ctx.fillStyle = currentTheme.caustic;
-        for (let c = 0; c < 3; c++) {
-          const cx = ((state.time * (18 + c * 7) + c * 140) % (canvasW + 120)) - 60;
-          ctx.beginPath();
-          ctx.ellipse(cx, baseY + 38 + c * 18, 48, 12, -0.15, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Draw realistic articulated fish inside the water
         for (let i = 0; i < fishes.length; i++) {
           drawFish(fishes[i]);
         }
 
-        // Draw expanding underwater concentric tap ripples
-        for (let i = tapRipples.length - 1; i >= 0; i--) {
-          const r = tapRipples[i];
-          r.r += 1.8 * dtFactor;
-          r.alpha *= Math.pow(0.93, dtFactor);
-          if (r.alpha < 0.02 || r.r >= r.maxR) {
-            tapRipples.splice(i, 1);
-            continue;
-          }
-          ctx.beginPath();
-          ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(255, 255, 255, ${r.alpha.toFixed(3)})`;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
+        ctx.restore();
 
-        // Draw rising air bubbles
-        for (let i = bubbles.length - 1; i >= 0; i--) {
-          const b = bubbles[i];
-          b.y -= b.speedY * dtFactor;
-          b.phase += 0.03 * dtFactor;
-          const bx = b.x + Math.sin(b.phase) * 2.2;
-          const localSurf = getSurfaceYAtX(bx, frontPts);
-
-          if (b.y < localSurf + 6) {
-            if (bubbles.length > 10) {
-              bubbles.splice(i, 1);
-              continue;
-            }
-            b.y = canvasH + 6;
-            b.x = Math.random() * canvasW;
-          }
-
-          ctx.fillStyle = currentTheme.bubble;
-          ctx.beginPath();
-          ctx.arc(bx, b.y, b.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.restore(); // end underwater clip
-
-        // Overlay silky translucent liquid sheen + soft top mist glow (NO sharp stroke)
+        // Overlay silky translucent liquid depth gradient
         ctx.save();
         traceSilkyPath(frontPts);
         ctx.shadowColor = currentTheme.glow;
-        ctx.shadowBlur = 10 + state.softness * 10;
+        ctx.shadowBlur = 10 + state.softness * 8;
         ctx.shadowOffsetY = -2;
-        const frontGrad = ctx.createLinearGradient(0, baseY - 12, 0, canvasH);
+        const frontGrad = ctx.createLinearGradient(0, baseY - 14, 0, canvasH);
         frontGrad.addColorStop(0, currentTheme.frontTop);
-        frontGrad.addColorStop(0.45, currentTheme.frontMid);
+        frontGrad.addColorStop(0.48, currentTheme.frontMid);
         frontGrad.addColorStop(1, currentTheme.frontBot);
         ctx.fillStyle = frontGrad;
         ctx.fill();
         ctx.restore();
 
-        // Update live percentage badge smoothly
+        // Very faint, soft glowing surface meniscus (no harsh thick outline)
+        ctx.save();
+        traceSurfaceCurve(frontPts);
+        ctx.strokeStyle = currentTheme.meniscus;
+        ctx.lineWidth = 1.1;
+        ctx.shadowColor = currentTheme.glow;
+        ctx.shadowBlur = 6;
+        ctx.stroke();
+        ctx.restore();
+
+        // Brief soft translucent mist/foam surge hugging the impacted left/right wall
+        if (state.leftWallSurge > 0.03) {
+          const ly = frontPts[0].y;
+          const surgeH = 14 + state.leftWallSurge * 22;
+          const grad = ctx.createLinearGradient(0, ly - surgeH, 18, ly + 10);
+          grad.addColorStop(0, currentTheme.mist);
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.save();
+          ctx.globalAlpha = state.leftWallSurge;
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, ly - surgeH, 16, surgeH + 14);
+          ctx.restore();
+        }
+        if (state.rightWallSurge > 0.03) {
+          const ry = frontPts[NODE_COUNT - 1].y;
+          const surgeH = 14 + state.rightWallSurge * 22;
+          const grad = ctx.createLinearGradient(canvasW, ry - surgeH, canvasW - 18, ry + 10);
+          grad.addColorStop(0, currentTheme.mist);
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.save();
+          ctx.globalAlpha = state.rightWallSurge;
+          ctx.fillStyle = grad;
+          ctx.fillRect(canvasW - 16, ry - surgeH, 16, surgeH + 14);
+          ctx.restore();
+        }
+
+        // Crisp pinpoint circular micro-splash droplets (1px - 2.3px, never ovals)
+        for (let i = 0; i < droplets.length; i++) {
+          const d = droplets[i];
+          ctx.save();
+          ctx.globalAlpha = d.alpha;
+          ctx.fillStyle = currentTheme.spray;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Update live percentage badge
         const pct = Math.round(state.waterLevel * 100);
         if (lastDisplayedPct !== pct) {
           lastDisplayedPct = pct;
@@ -1111,7 +1305,7 @@
       }
 
       // ======================================================
-      // 5. GYROSCOPE SENSOR & INTERACTIVE CONTROLS
+      // 7. GYROSCOPE SENSOR & INTERACTIVE CONTROLS
       // ======================================================
       const enableGyroBtn = document.getElementById('enableGyroBtn');
       const sensorStatus = document.getElementById('sensorStatus');
@@ -1128,8 +1322,9 @@
       const tiltSlider = document.getElementById('tiltSlider');
       const softnessSlider = document.getElementById('softnessSlider');
       const softnessValue = document.getElementById('softnessValue');
+      const sloshLeftBtn = document.getElementById('sloshLeftBtn');
+      const sloshRightBtn = document.getElementById('sloshRightBtn');
       const resetTiltBtn = document.getElementById('resetTiltBtn');
-      const rippleBtn = document.getElementById('rippleBtn');
       const gentleHeaderBtn = document.getElementById('gentleHeaderBtn');
       const themePills = document.querySelectorAll('.theme-pill');
 
@@ -1165,12 +1360,10 @@
         if (event.gamma === null || typeof event.gamma === 'undefined') return;
         receivedSensorData = true;
 
-        // Left / Right tilt (gamma)
         const gamma = Math.max(-45, Math.min(45, event.gamma));
         state.targetTiltDeg = gamma;
         tiltSlider.value = Math.round(gamma);
 
-        // Front / Back pitch (beta): 0° = flat on table, ~60°-85° = held upright in hand
         if (typeof event.beta === 'number') {
           const clampedBeta = Math.max(0, Math.min(85, Math.abs(event.beta)));
           state.pitchDeg = clampedBeta;
@@ -1210,7 +1403,7 @@
       }
 
       function setSensorActiveUI() {
-        sensorStatus.textContent = 'Gyroscope active! Tilt or lay phone flat on table.';
+        sensorStatus.textContent = 'Gyroscope active! Tilt phone to crash waves into walls.';
         enableGyroBtn.innerHTML = `
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
@@ -1224,7 +1417,7 @@
 
       enableGyroBtn.addEventListener('click', activateGyroscope);
 
-      // Dynamic Water Level Toggle Switch
+      // Dynamic Water Level Toggle
       dynamicLevelToggle.addEventListener('click', () => {
         state.dynamicLevelEnabled = !state.dynamicLevelEnabled;
         dynamicLevelToggle.setAttribute('aria-checked', String(state.dynamicLevelEnabled));
@@ -1242,7 +1435,7 @@
         updatePostureUI(state.pitchDeg);
       });
 
-      // Phone Position (Pitch) Slider
+      // Pitch Slider
       pitchSlider.addEventListener('input', (e) => {
         state.pitchDeg = Number(e.target.value);
         updatePostureUI(state.pitchDeg);
@@ -1253,6 +1446,10 @@
         state.targetTiltDeg = Number(e.target.value);
         updatePostureUI(state.pitchDeg);
       });
+
+      // Quick River Wall Slosh Buttons
+      sloshLeftBtn.addEventListener('click', () => triggerWallSlosh('left'));
+      sloshRightBtn.addEventListener('click', () => triggerWallSlosh('right'));
 
       // Water Softness Slider
       softnessSlider.addEventListener('input', (e) => {
@@ -1269,15 +1466,11 @@
         updatePostureUI(state.pitchDeg);
       });
 
-      // Scatter Fish / Ripple Buttons
-      rippleBtn.addEventListener('click', () => {
-        triggerWaterTap(canvasW * (0.3 + Math.random() * 0.4), canvasH * 0.72);
-      });
       gentleHeaderBtn.addEventListener('click', () => {
         triggerWaterTap(canvasW * 0.5, canvasH * 0.75);
       });
 
-      // Tap / Click anywhere on Time Card to create ripples & scatter fish
+      // Tap / Click anywhere on Time Card to create smooth surface ripple & scatter fish
       timeCard.addEventListener('click', (e) => {
         const rect = timeCard.getBoundingClientRect();
         const px = e.clientX - rect.left;
@@ -1291,7 +1484,7 @@
           const selected = pill.getAttribute('data-theme');
           if (THEMES[selected]) {
             currentTheme = THEMES[selected];
-            lastDisplayedPct = -1; // force badge text refresh
+            lastDisplayedPct = -1;
             createSoftRipple(0.5, 0.7);
 
             themePills.forEach((btn) => {
