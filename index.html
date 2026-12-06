@@ -27,44 +27,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Soft sleek range slider styling */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: #d1fae5;
-      outline: none;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #059669;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.3);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:active {
-      transform: scale(1.15);
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #059669;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.3);
-      cursor: pointer;
-    }
-
     /* ======================================================
        COMPACT EMERALD COLLABORATION WIDGET (9s SEAMLESS LOOP)
        ====================================================== */
@@ -133,63 +95,6 @@
       animation: collabXCycle var(--loop-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
-    /* Interlocked Shockwave Ripple */
-    .collab-shockwave {
-      position: absolute;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(167, 243, 208, 0.9);
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
-      opacity: 0;
-      animation: collabShockwave var(--loop-dur) cubic-bezier(0.16, 1, 0.3, 1) infinite;
-    }
-
-    /* Interlocked Counter-Rotating Fine Orbital Halo Rings */
-    .collab-halo-outer,
-    .collab-halo-inner {
-      position: absolute;
-      border-radius: 999px;
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    .collab-halo-outer {
-      width: 82px;
-      height: 54px;
-      border: 1px dashed rgba(167, 243, 208, 0.65);
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
-      animation:
-        collabHaloFade var(--loop-dur) ease-in-out infinite,
-        collabSpinCW 10s linear infinite;
-    }
-
-    .collab-halo-inner {
-      width: 74px;
-      height: 48px;
-      border: 1px solid rgba(110, 231, 183, 0.45);
-      border-left-color: transparent;
-      border-right-color: transparent;
-      animation:
-        collabHaloFade var(--loop-dur) ease-in-out infinite,
-        collabSpinCCW 7s linear infinite;
-    }
-
-    /* Delicate Emerald Sparkle Glints */
-    .collab-spark {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #ecfdf5;
-      box-shadow: 0 0 8px #6ee7b7, 0 0 3px #ffffff;
-      opacity: 0;
-    }
-    .collab-spark.s1 { top: 4px; left: 22px; animation: collabSparkle var(--loop-dur) ease-in-out infinite; }
-    .collab-spark.s2 { top: 6px; right: 20px; animation: collabSparkle var(--loop-dur) ease-in-out 0.18s infinite; }
-    .collab-spark.s3 { bottom: 5px; left: 30px; animation: collabSparkle var(--loop-dur) ease-in-out 0.32s infinite; }
-    .collab-spark.s4 { bottom: 4px; right: 26px; animation: collabSparkle var(--loop-dur) ease-in-out 0.1s infinite; }
-
     /* Circular Frosted-White / Emerald-Rimmed Logo Medallions */
     .collab-orb {
       position: relative;
@@ -225,36 +130,6 @@
     .collab-orb.right {
       z-index: 3;
       animation: collabOrbRight var(--loop-dur) cubic-bezier(0.37, 0, 0.22, 1) infinite;
-    }
-
-    /* Ultra-Clean Cross-Fading Micro Caption */
-    .collab-caption {
-      position: relative;
-      height: 14px;
-      width: 100%;
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .collab-caption span {
-      position: absolute;
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(209, 250, 229, 0.92);
-      text-shadow: 0 1px 4px rgba(2, 44, 34, 0.45);
-      white-space: nowrap;
-    }
-
-    .collab-caption .cap-side {
-      animation: collabCapSide var(--loop-dur) ease-in-out infinite;
-    }
-
-    .collab-caption .cap-lock {
-      animation: collabCapLock var(--loop-dur) ease-in-out infinite;
     }
 
     /* Keyframes: 9s Seamless Loop
@@ -324,65 +199,9 @@
       }
     }
 
-    @keyframes collabShockwave {
-      0%, 39% {
-        opacity: 0;
-        transform: scale(0.45);
-      }
-      41% {
-        opacity: 0.95;
-        transform: scale(0.75);
-      }
-      53% {
-        opacity: 0;
-        transform: scale(1.95);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(1.95);
-      }
-    }
-
-    @keyframes collabHaloFade {
-      0%, 39% { opacity: 0; transform: scale(0.82); }
-      46%, 79% { opacity: 1; transform: scale(1); }
-      86%, 100% { opacity: 0; transform: scale(0.82); }
-    }
-
-    @keyframes collabSpinCW {
-      from { rotate: 0deg; }
-      to { rotate: 360deg; }
-    }
-
-    @keyframes collabSpinCCW {
-      from { rotate: 0deg; }
-      to { rotate: -360deg; }
-    }
-
-    @keyframes collabSparkle {
-      0%, 40% { opacity: 0; transform: scale(0.3); }
-      46% { opacity: 1; transform: scale(1.15); }
-      55% { opacity: 0.45; transform: scale(0.8); }
-      66% { opacity: 0.95; transform: scale(1.05); }
-      78% { opacity: 0; transform: scale(0.3); }
-      100% { opacity: 0; transform: scale(0.3); }
-    }
-
     @keyframes collabAuraPulse {
       0%, 34%, 92%, 100% { opacity: 0.45; transform: scale(0.92); }
       45%, 80% { opacity: 0.9; transform: scale(1.08); }
-    }
-
-    @keyframes collabCapSide {
-      0%, 33% { opacity: 1; transform: translateY(0); }
-      39%, 83% { opacity: 0; transform: translateY(-4px); }
-      90%, 100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes collabCapLock {
-      0%, 37% { opacity: 0; transform: translateY(4px); }
-      44%, 79% { opacity: 1; transform: translateY(0); }
-      86%, 100% { opacity: 0; transform: translateY(4px); }
     }
 
     @keyframes collabFloat {
@@ -495,16 +314,9 @@
 
           <!-- Bottom-Right Emerald Collaboration Animation (Prakash Giri × Alor Disha) -->
           <div class="collab-widget" aria-label="Prakash Giri and Alor Disha Official Collaboration">
-            <div class="collab-stage">
+            <div id="collabStage" class="collab-stage">
               <div class="collab-aura"></div>
               <div class="collab-beam"></div>
-              <div class="collab-shockwave"></div>
-              <div class="collab-halo-outer"></div>
-              <div class="collab-halo-inner"></div>
-              <span class="collab-spark s1"></span>
-              <span class="collab-spark s2"></span>
-              <span class="collab-spark s3"></span>
-              <span class="collab-spark s4"></span>
 
               <!-- Left Logo: Prakash Giri -->
               <div class="collab-orb left">
@@ -526,12 +338,6 @@
                   onerror="this.onerror=null; this.src='https://placehold.co/96x96/ffffff/059669?text=AD';"
                 />
               </div>
-            </div>
-
-            <!-- Cross-Fading Micro Caption -->
-            <div class="collab-caption">
-              <span class="cap-side">PG × AD</span>
-              <span class="cap-lock">TOGETHER</span>
             </div>
           </div>
         </div>
@@ -611,78 +417,7 @@
         </div>
       </div>
 
-      <!-- Card 2: Manual Testing Sliders -->
-      <div class="bg-white rounded-2xl p-4 shadow-[0_4px_18px_rgba(6,95,70,0.05)] border border-emerald-100/70 flex flex-col gap-4">
-        <!-- Slider 1: Phone Position (Pitch 0° to 85°) -->
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between">
-            <label for="pitchSlider" class="text-sm font-bold text-emerald-950">Phone Position (Pitch)</label>
-            <span id="pitchValue" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">40&deg;</span>
-          </div>
-          <input id="pitchSlider" type="range" min="0" max="85" value="40" />
-          <div class="flex justify-between text-[10px] font-medium text-slate-400 px-0.5">
-            <span>0&deg; Flat Table (High)</span>
-            <span>45&deg;</span>
-            <span>85&deg; In Hand (Low)</span>
-          </div>
-        </div>
-
-        <div class="h-px bg-emerald-100/70"></div>
-
-        <!-- Slider 2: Left / Right Tilt (-45° to +45°) -->
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between">
-            <label for="tiltSlider" class="text-sm font-bold text-emerald-950">Tilt Left / Right (Wall Impact)</label>
-            <div class="flex items-center gap-1.5">
-              <button
-                id="sloshLeftBtn"
-                type="button"
-                class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 px-2 py-1 rounded-lg transition active:scale-95"
-              >
-                &larr; Slosh Left
-              </button>
-              <button
-                id="sloshRightBtn"
-                type="button"
-                class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 px-2 py-1 rounded-lg transition active:scale-95"
-              >
-                Slosh Right &rarr;
-              </button>
-              <button
-                id="resetTiltBtn"
-                type="button"
-                class="text-[11px] font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg transition active:scale-95"
-              >
-                Center
-              </button>
-            </div>
-          </div>
-          <input id="tiltSlider" type="range" min="-45" max="45" value="0" />
-          <div class="flex justify-between text-[10px] font-medium text-slate-400 px-0.5">
-            <span>-45&deg; Left Wall</span>
-            <span>0&deg; Flat</span>
-            <span>+45&deg; Right Wall</span>
-          </div>
-        </div>
-
-        <div class="h-px bg-emerald-100/70"></div>
-
-        <!-- Slider 3: Water Softness -->
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between">
-            <label for="softnessSlider" class="text-sm font-bold text-emerald-950">Water Softness</label>
-            <span id="softnessValue" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">85% (Ultra-Soft)</span>
-          </div>
-          <input id="softnessSlider" type="range" min="20" max="100" value="85" />
-          <div class="flex justify-between text-[10px] font-medium text-slate-400 px-0.5">
-            <span>Lively</span>
-            <span>Silky</span>
-            <span>Dreamy Mist</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3: Water Theme Pills & Tap Hint -->
+      <!-- Card 2: Water Theme Pills & Tap Hint -->
       <div class="bg-white rounded-2xl p-4 shadow-[0_4px_18px_rgba(6,95,70,0.05)] border border-emerald-100/70 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-emerald-950">Water Theme</h3>
@@ -712,7 +447,7 @@
           </button>
         </div>
         <p class="text-[11px] text-slate-500 text-center pt-0.5">
-          Tip: Tilt or press Slosh Left/Right to crash waves into the card walls, or tap water to scatter the fish.
+          Tip: Enable Gyroscope to glide &amp; slosh waves with your phone, or tap water to scatter the fish.
         </p>
       </div>
     </section>
@@ -759,7 +494,9 @@
       const canvas = document.getElementById('waterCanvas');
       const ctx = canvas.getContext('2d');
       const timeCard = document.getElementById('timeCard');
-
+      const collabStage = document.getElementById('collabStage');
+      const collabLeftOrb = collabStage ? collabStage.querySelector('.collab-orb.left') : null;
+      const collabRightOrb = collabStage ? collabStage.querySelector('.collab-orb.right') : null;
       // 3 Crystal-Clear Silky Water Themes (Zero oval blobs, soft translucent depth)
       const THEMES = {
         glass: {
@@ -838,6 +575,37 @@
       // Micro-splash circular droplets (strictly 1px - 2.5px circular dots, never ovals)
       const droplets = [];
       const MAX_DROPLETS = 42;
+
+      // Soft, slow water wave ripples (strictly clipped inside water volume)
+      // Triggered by real-time DOM overlap detection so it matches the exact impact frame
+      const waterRipples = [];
+      let wasOverlapping = false;
+
+      function spawnPebbleRipple(cx, cy) {
+        // Primary gentle wave crest + 1 soft trailing echo (wide feathered bands, not crisp circles)
+        const configs = [
+          { delay: 0, duration: 3.0, startR: 10, maxR: 138, peakAlpha: 0.34, startBand: 10, endBand: 24 },
+          { delay: 0.78, duration: 3.2, startR: 8, maxR: 112, peakAlpha: 0.20, startBand: 12, endBand: 26 },
+        ];
+        for (let i = 0; i < configs.length; i++) {
+          const cfg = configs[i];
+          waterRipples.push({
+            x: cx,
+            y: cy,
+            age: 0,
+            delay: cfg.delay,
+            duration: cfg.duration,
+            startR: cfg.startR,
+            maxR: cfg.maxR,
+            r: cfg.startR,
+            startBand: cfg.startBand,
+            endBand: cfg.endBand,
+            bandWidth: cfg.startBand,
+            peakAlpha: cfg.peakAlpha,
+            alpha: 0,
+          });
+        }
+      }
 
       function spawnWallSplash(side, impactIntensity, surfaceY) {
         const count = Math.min(10, Math.max(3, Math.round(impactIntensity * 3.2)));
@@ -1157,6 +925,30 @@
           if (d.alpha <= 0.02 || d.y > canvasH) {
             droplets.splice(i, 1);
           }
+        }
+
+        // Update water-only soft, slow expanding wave ripples
+        for (let i = waterRipples.length - 1; i >= 0; i--) {
+          const rp = waterRipples[i];
+          if (rp.delay > 0) {
+            rp.delay -= dtSec;
+            continue;
+          }
+          rp.age += dtSec;
+          const t = rp.age / rp.duration;
+          if (t >= 1) {
+            waterRipples.splice(i, 1);
+            continue;
+          }
+          // Smooth decelerating glide outward (like a real gentle water wave)
+          const easeOut = 1 - Math.pow(1 - t, 2.25);
+          rp.r = rp.startR + (rp.maxR - rp.startR) * easeOut;
+          rp.bandWidth = rp.startBand + (rp.endBand - rp.startBand) * easeOut;
+
+          // Gentle fade-in followed by a long, silky dissolve
+          const fadeIn = Math.min(1, t / 0.16);
+          const fadeOut = Math.pow(1 - t, 1.55);
+          rp.alpha = rp.peakAlpha * fadeIn * fadeOut;
         }
 
         state.time += (0.024 - state.softness * 0.006) * dtFactor;
@@ -1513,6 +1305,24 @@
         const dtSec = Math.min(rawDt, 0.05);
         const dtFactor = dtSec * 60;
 
+        // Trigger soft water wave at the exact frame the two logos collide/overlap
+        if (collabLeftOrb && collabRightOrb && canvasW > 0) {
+          const lRect = collabLeftOrb.getBoundingClientRect();
+          const rRect = collabRightOrb.getBoundingClientRect();
+          const overlapPx = lRect.right - rRect.left;
+
+          if (overlapPx >= 10 && !wasOverlapping) {
+            wasOverlapping = true;
+            const cardRect = timeCard.getBoundingClientRect();
+            const cx = (lRect.right + rRect.left) * 0.5 - cardRect.left;
+            const cy = (lRect.top + lRect.height * 0.5) - cardRect.top;
+            spawnPebbleRipple(cx, cy);
+            createSoftRipple(Math.max(0.05, Math.min(0.95, cx / canvasW)), 0.35);
+          } else if (overlapPx < 2) {
+            wasOverlapping = false;
+          }
+        }
+
         stepFluidPhysics(dtSec, dtFactor);
         ctx.clearRect(0, 0, canvasW, canvasH);
 
@@ -1554,10 +1364,32 @@
 
         stepFishPhysics(dtSec, dtFactor, frontPts);
 
-        // Clip fish strictly inside the dynamic front wave volume (NO oval caustics or blobs)
+        // Clip fish & soft water wave ripples strictly inside the dynamic front wave volume
         ctx.save();
         traceSilkyPath(frontPts);
         ctx.clip();
+
+        // Draw soft, feathered radial water wave crests strictly inside water
+        for (let i = 0; i < waterRipples.length; i++) {
+          const rp = waterRipples[i];
+          if (rp.delay > 0 || rp.alpha <= 0.004) continue;
+
+          const innerR = Math.max(0, rp.r - rp.bandWidth);
+          const outerR = rp.r + rp.bandWidth;
+          const waveGrad = ctx.createRadialGradient(rp.x, rp.y, innerR, rp.x, rp.y, outerR);
+          waveGrad.addColorStop(0, 'rgba(236, 253, 245, 0)');
+          waveGrad.addColorStop(0.32, `rgba(167, 243, 208, ${(rp.alpha * 0.38).toFixed(3)})`);
+          waveGrad.addColorStop(0.55, `rgba(240, 253, 250, ${rp.alpha.toFixed(3)})`);
+          waveGrad.addColorStop(0.78, `rgba(110, 231, 183, ${(rp.alpha * 0.25).toFixed(3)})`);
+          waveGrad.addColorStop(1, 'rgba(236, 253, 245, 0)');
+
+          ctx.save();
+          ctx.fillStyle = waveGrad;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, outerR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
 
         for (let i = 0; i < fishes.length; i++) {
           drawFish(fishes[i]);
@@ -1651,14 +1483,6 @@
       const dynamicLevelToggle = document.getElementById('dynamicLevelToggle');
       const dynamicToggleKnob = document.getElementById('dynamicToggleKnob');
 
-      const pitchSlider = document.getElementById('pitchSlider');
-      const pitchValue = document.getElementById('pitchValue');
-      const tiltSlider = document.getElementById('tiltSlider');
-      const softnessSlider = document.getElementById('softnessSlider');
-      const softnessValue = document.getElementById('softnessValue');
-      const sloshLeftBtn = document.getElementById('sloshLeftBtn');
-      const sloshRightBtn = document.getElementById('sloshRightBtn');
-      const resetTiltBtn = document.getElementById('resetTiltBtn');
       const gentleHeaderBtn = document.getElementById('gentleHeaderBtn');
       const themePills = document.querySelectorAll('.theme-pill');
 
@@ -1667,7 +1491,6 @@
 
       function updatePostureUI(pitchDeg) {
         const roundedPitch = Math.round(pitchDeg);
-        pitchValue.textContent = `${roundedPitch}°`;
         tiltBadge.textContent = `Tilt: ${Math.round(state.targetTiltDeg)}° • Pitch: ${roundedPitch}°`;
 
         if (!state.dynamicLevelEnabled) {
@@ -1696,12 +1519,10 @@
 
         const gamma = Math.max(-45, Math.min(45, event.gamma));
         state.targetTiltDeg = gamma;
-        tiltSlider.value = Math.round(gamma);
 
         if (typeof event.beta === 'number') {
           const clampedBeta = Math.max(0, Math.min(85, Math.abs(event.beta)));
           state.pitchDeg = clampedBeta;
-          pitchSlider.value = Math.round(clampedBeta);
         }
 
         updatePostureUI(state.pitchDeg);
@@ -1710,7 +1531,7 @@
       async function activateGyroscope() {
         try {
           if (typeof DeviceOrientationEvent === 'undefined') {
-            sensorStatus.textContent = 'Sensor not supported here. Use sliders below.';
+            sensorStatus.textContent = 'Gyroscope sensor not supported on this device.';
             return;
           }
 
@@ -1720,19 +1541,19 @@
               window.addEventListener('deviceorientation', handleOrientation);
               setSensorActiveUI();
             } else {
-              sensorStatus.textContent = 'Permission denied. Use sliders below.';
+              sensorStatus.textContent = 'Sensor permission denied.';
             }
           } else {
             window.addEventListener('deviceorientation', handleOrientation);
             setSensorActiveUI();
             setTimeout(() => {
               if (!receivedSensorData) {
-                sensorStatus.textContent = 'Listening... (Needs mobile + HTTPS, or use sliders)';
+                sensorStatus.textContent = 'Listening... (Requires mobile device with HTTPS)';
               }
             }, 1500);
           }
         } catch (err) {
-          sensorStatus.textContent = 'Sensor unavailable. Use sliders below.';
+          sensorStatus.textContent = 'Gyroscope sensor unavailable on this device.';
         }
       }
 
@@ -1766,37 +1587,6 @@
           dynamicToggleKnob.classList.remove('translate-x-5');
           dynamicToggleKnob.classList.add('translate-x-0');
         }
-        updatePostureUI(state.pitchDeg);
-      });
-
-      // Pitch Slider
-      pitchSlider.addEventListener('input', (e) => {
-        state.pitchDeg = Number(e.target.value);
-        updatePostureUI(state.pitchDeg);
-      });
-
-      // Left / Right Tilt Slider
-      tiltSlider.addEventListener('input', (e) => {
-        state.targetTiltDeg = Number(e.target.value);
-        updatePostureUI(state.pitchDeg);
-      });
-
-      // Quick River Wall Slosh Buttons
-      sloshLeftBtn.addEventListener('click', () => triggerWallSlosh('left'));
-      sloshRightBtn.addEventListener('click', () => triggerWallSlosh('right'));
-
-      // Water Softness Slider
-      softnessSlider.addEventListener('input', (e) => {
-        const val = Number(e.target.value);
-        state.softness = val / 100;
-        const label = val >= 80 ? 'Ultra-Soft' : val >= 50 ? 'Silky' : 'Lively';
-        softnessValue.textContent = `${val}% (${label})`;
-      });
-
-      // Reset Tilt Button
-      resetTiltBtn.addEventListener('click', () => {
-        state.targetTiltDeg = 0;
-        tiltSlider.value = 0;
         updatePostureUI(state.pitchDeg);
       });
 
